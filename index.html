@@ -1,0 +1,1264 @@
+<!doctype html>
+<!-- Additional attribution term under AGPL-3.0 section 7(b): see NOTICE. -->
+<!-- Copyright (C) 2026 Yu Junzhan | SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>拾光：师生证书管理系统</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f9;color:#183047;font:14px/1.6 "Microsoft YaHei",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #dce3e9;background:white;padding:8px 16px;border-radius:9px;font-weight:600}button:hover{border-color:#19857b;color:#077e70}button:disabled{opacity:.42;cursor:default}.primary,.primary:hover,.tabs .on{background:#087669;color:white;border-color:#087669}aside{position:fixed;width:202px;inset:0 auto 0 0;background:#132e40;color:#f5fafc;padding:32px 16px;display:flex;flex-direction:column;gap:9px}aside button{color:#c9d7df;text-align:left;border:0;background:none;padding:13px 17px}aside button.on,aside button:hover{background:#234656;color:white}aside button.on{box-shadow:inset 3px 0 #63dac3}aside b{font-size:22px;letter-spacing:3px}aside small{color:#abc0ca;margin:0 8px 28px}aside div{margin:0 8px;display:flex;align-items:center;gap:12px}aside footer{margin-top:auto;color:#bdd2db;padding:10px;font-size:12px}svg{vertical-align:middle}main{margin-left:202px;padding:28px 4vw 60px;max-width:1700px}h1{font-size:27px;letter-spacing:1px;margin:0}h2{font-size:17px;margin:8px 0 14px}p{margin:5px 0 12px;color:#64778b}small{font-size:12px;color:#66788b}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.apart{justify-content:space-between}.box,.card{border:1px solid #dfe6ec;background:white;border-radius:14px;padding:20px}.box{margin-top:20px}#drop{border:dashed 1.5px #92beb7;background:#f3fcf9;min-height:122px;padding:18px 26px;cursor:pointer}#drop:hover,#drop.over{background:#ddf7f1}#drop b{font-size:16px}.ico{background:#ddf3ed;color:#067866;border-radius:14px;padding:14px;margin-right:6px}.two,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}.card{padding:13px;display:flex;align-items:center;gap:14px;width:100%;margin-bottom:10px;text-align:left;font-weight:400}.card:hover{box-shadow:0 5px 16px #1234  ;border-color:#a4c9c3}.card img{width:92px;height:80px;object-fit:contain;background:#f0f3f6;border:1px solid #e7eaf0;border-radius:7px}.info{min-width:0;flex:1}.info b,.cut{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info b{font-size:15px;margin:5px 0}.tag{font-size:12px;background:#e8f6f0;color:#097363;border-radius:5px;padding:3px 7px}.warn{color:#a36312;background:#fff2da}.quiet{background:#ecf1f7;color:#516982}.blank{padding:48px 12px;text-align:center;color:#76869a;border-radius:12px;border:1px dashed #d2dce5}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{padding:7px 13px;font-size:13px}input,select,textarea{min-width:0;background:#fff;border-radius:8px;border:1px solid #d8e1e9;padding:9px 12px;outline-color:#088776}input[type=search]{width:235px}label{display:block;color:#52687b;font-size:13px;margin:11px 0 5px}.form input,.form select,.form textarea{width:100%}.form input[type=checkbox]{width:auto}dialog{padding:0;border:0;border-radius:18px;width:min(1280px,96vw);color:inherit;max-height:94vh}dialog::backdrop{background:#102437aa}.modal{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(390px,1fr);height:88vh}.preview{background:#e9eff3;display:flex;flex-direction:column;min-height:0;padding:18px;gap:12px}.paper{flex:1;overflow:auto;text-align:center}.paper img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}.paper img.zoom{width:180%;height:auto;max-width:none;cursor:zoom-out}.form{padding:22px;overflow:auto}.form .two{margin:0;gap:12px}.foot{position:sticky;bottom:-22px;background:white;padding:12px 0;border-top:1px solid #e2e9ef;margin-top:14px}.notice{padding:12px;border-radius:9px;background:#edf6f5;color:#17685e;margin:12px 0;overflow-wrap:anywhere}.pages{display:flex;gap:5px;overflow:auto;padding-bottom:6px}.pages button{padding:5px 12px}.pages .on{background:#087669;color:white}#msg{position:fixed;bottom:25px;right:28px;z-index:9;background:#142f43;color:white;border-radius:10px;padding:12px 18px;max-width:420px}pre{white-space:pre-wrap;font:13px/1.6 inherit;overflow-wrap:anywhere}summary{cursor:pointer;color:#117568}button:focus-visible{outline:3px solid #54c2ae}a{color:#087669}
+@media(max-width:1080px){aside{position:static;width:auto;flex-direction:row;align-items:center;padding:10px;flex-wrap:wrap}aside small,aside footer{display:none}aside button{padding:9px}main{margin-left:0;padding:20px}.card img{width:67px}.modal{grid-template-columns:1fr 1fr}}@media(max-width:760px){.two,.modal,.grid{display:block}.preview{height:55vh}.modal{height:auto}.form{overflow:visible}h2{margin-top:22px}main{padding:14px}aside b{font-size:17px}aside{gap:3px}aside button{font-size:13px}#drop{padding:12px}.ico{display:none}}
+
+.atlas{background:white;border:1px solid #dae4e8;border-radius:16px;margin-top:16px;overflow:hidden}
+.atlasTools,.atlasFoot{padding:12px 17px;gap:12px}
+.atlasTools{border-bottom:1px solid #e7edf1}
+.atlasTools select{font-size:13px;max-width:220px;padding:6px 10px}
+.atlasFoot{border-top:1px solid #e7edf1;padding-block:9px}
+.atlasFoot small{font-size:12px}
+.camera{gap:4px}.camera button{height:31px;min-width:32px;padding:2px 9px;line-height:22px;border-radius:7px}
+.camera span{font-size:12px;min-width:45px;text-align:center;font-variant-numeric:tabular-nums}
+#board{position:relative;overflow:hidden;background-color:#fbfcfe;background-image:radial-gradient(#dbe4eb 0.82px,transparent 1px);background-size:18px 18px;isolation:isolate;height:clamp(490px,calc(100dvh - 285px),1150px);touch-action:none;cursor:grab;user-select:none}
+#plane{position:absolute;inset:0;transform-origin:0 0}
+#board.panning,#board.panning *{cursor:grabbing!important}
+#edges{position:absolute;inset:0;overflow:visible;pointer-events:none}
+#edges line{transition:opacity .12s;stroke-width:1.55;opacity:.48}
+#plane.inspect #edges line{opacity:.10}
+#plane.inspect #edges line.lit{opacity:1;stroke-width:2.6}
+.island{position:absolute;transform:translate(-50%,-50%);text-align:center;line-height:24px;color:#29495c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600;pointer-events:none}
+.island i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--ink)}
+.island span{font-size:11px;color:#738697;margin-left:5px}
+.photo{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);padding:0;border:0;border-radius:6px;background:transparent;transition:opacity .14s,filter .14s;outline-offset:3px}
+.photo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;min-width:0;min-height:0;border-radius:5px;box-shadow:0 0 0 2px white,0 0 0 3px #193e5422,0 3px 8px #193e5429;pointer-events:none;background:#fff;transition:transform .12s}
+.photo{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#plane.inspect .photo:not(.near):not(.hot){opacity:.43;filter:saturate(.55)}
+.photo.hot{z-index:4}
+.photo.hot img,.photo.near img{box-shadow:0 0 0 2px white,0 0 0 4px var(--ink),0 6px 16px #17395739}
+.photo.hot img{transform:scale(1.14)}
+.photo em{position:absolute;bottom:-3px;right:-3px;color:white;background:#1c4054;border:1px solid white;font:11px/17px sans-serif;padding:0 5px;border-radius:5px}
+#fileTip{pointer-events:none;position:absolute;z-index:6;background:#112f42;color:#fff;box-shadow:0 5px 18px #0b273335;padding:9px 13px;border-radius:9px;max-width:min(425px,95%);overflow-wrap:anywhere;line-height:1.5;font-size:13px}
+#fileTip small{display:block;color:#c1d6de;margin-top:4px}
+@media(max-width:1080px){#board{height:clamp(480px,calc(100dvh - 345px),960px)}}
+@media(max-width:760px){.atlasTools{padding:10px}.atlasTools select{max-width:158px}#board{height:65dvh}.atlasFoot{font-size:11px}.atlasFoot small{display:none}}
+
+.models{max-width:815px;padding:26px 30px}
+.models .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 22px}
+.models .provider{padding:15px;display:flex;gap:12px;align-items:center;text-align:left;white-space:normal}
+.models .provider.active{background:#f0fbf8;border-color:#088576;box-shadow:inset 0 0 0 1px #088576}
+.models .provider small{display:block;font-size:12px;font-weight:400}
+.models .badge{width:38px;height:38px;line-height:38px;text-align:center;border-radius:11px;color:white;background:#0a8375;font-size:21px}
+.models .provider:last-child .badge{background:#3167b3}
+.models .keyline{display:flex;align-items:center;gap:10px;margin:18px 0 5px}
+.models .keyline label{margin:0;flex:1}
+.models .keyline a{font-size:13px}
+.models .notice{margin:18px 0;line-height:1.9}
+.models .status{margin:14px 0 0;min-height:22px}
+.models .block{font-size:13px;line-height:1.85;margin-top:22px;border-top:1px solid #e5eaef;padding-top:15px}
+#sendPreview textarea{width:100%;font-size:13px;line-height:1.5;resize:vertical;background:#fff}
+@media(max-width:620px){.models{padding:15px}.models .two{grid-template-columns:1fr}.models .provider{padding:10px}}
+
+[hidden]{display:none!important}
+body{background:#f5f8fa}
+.topbar{background:#132e40;color:white}
+.topinner{display:flex;align-items:center;gap:30px;max-width:1536px;padding:0 4vw;margin:auto;height:68px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:14px}
+.brand b{font-size:22px;letter-spacing:2px}.brand small{border-left:1px solid #537080;padding-left:13px;color:#c4d5df;font-size:13px}
+.topinner button{background:none;color:#c4d4df;border:0;border-radius:0;height:100%;padding:0 5px;font-size:15px}
+.topinner button.on,.topinner button:hover{color:#fff;box-shadow:inset 0 -3px #64d6bd}
+.topinner .light{margin-left:auto;color:#c6d9e2;font-size:12px}
+.light:before{display:inline-block;content:"";width:7px;height:7px;background:#6cd9bd;border-radius:50%;margin-right:7px}
+main{margin:auto;max-width:1536px;padding:24px 4vw 60px}
+.steps{display:flex;align-items:center;background:white;border:1px solid #dee6ed;border-radius:14px;padding:14px 5%;margin-bottom:24px;gap:2vw}
+.steps button{display:inline-flex;align-items:center;border:0;padding:4px 12px;gap:11px;font-size:16px;white-space:nowrap;color:#5b7081}
+.steps button span{display:grid;place-items:center;background:#edf2f6;color:#577085;width:32px;height:32px;font-size:14px;border-radius:50%;font-weight:600}
+.steps button.current,.steps button:hover{color:#06776b}
+.steps button.current span{background:#087669;color:white;box-shadow:0 0 0 4px #e3f4ef}
+.steps i{flex:1;height:1px;background:#dce6ed;position:relative}
+.steps i:after{content:"";position:absolute;right:1px;top:-3px;border-right:1px solid #afc2d1;border-top:1px solid #afc2d1;width:6px;height:6px;transform:rotate(45deg)}
+h1{font-size:24px}#intro{margin-bottom:16px}#subtitle{margin-bottom:0}
+#drop{flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:235px;gap:9px;background:#f6fffc}
+#drop b{font-size:18px}#drop .ico{margin:0 0 4px}#drop svg{display:block}
+.hline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+.hline h2,.hline p,.hline label{margin:0}
+.hline .push{margin-left:auto}
+.hline select{font-size:13px;max-width:190px;padding:8px}
+.queueItem,.reviewBar,.exportBar{background:#fff;border:1px solid #dce6ec;border-radius:12px;padding:13px 16px}
+.queueItem{margin-top:7px;padding-block:8px}
+.queueItem .cut{flex:1}
+.queueItem button{border:0;color:#587185}
+.reviewBar b{font-size:15px}.reviewBar .num{color:#0a7e70}
+.reviewCols>div{min-width:0}
+.reviewCols h2{margin-top:0}
+.reviewCols .card{margin-bottom:12px}
+.reviewCols .card img{width:110px;height:83px}
+input[type=checkbox]{accent-color:#087669;width:16px;height:16px;vertical-align:middle;cursor:pointer}
+.tileWall{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:15px}
+.tile{position:relative;padding:0;overflow:hidden;transition:box-shadow .15s}
+.tile:hover,.tile.chosen{border-color:#60a99c;box-shadow:0 5px 16px #19455c10}
+.tile button{width:100%;border:none;text-align:left;padding:0;border-radius:0}
+.tile img{width:100%;height:174px;object-fit:contain;background:#f0f4f7;display:block;padding:12px}
+.tile .tileText{display:block;padding:12px 14px 14px}
+.tile .tileText b{margin:5px 0}
+.tileCheck{position:absolute;top:9px;left:9px;padding:3px;border-radius:6px;background:white;margin:0;box-shadow:0 1px 5px #11324a22}
+.tableWrap{border:1px solid #dce6ec;border-radius:12px;background:white;overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;text-align:left}
+th,td{padding:11px 13px;border-bottom:1px solid #e5ebf0}
+th{background:#edf3f7;color:#506779;font-weight:600}tr:last-child td{border:none}tbody tr:hover{background:#f4fbf9}
+td img{width:50px;height:40px;object-fit:contain;vertical-align:middle;margin-right:10px}td button{padding:0;border:0;max-width:350px;text-align:left;background:none}
+td .cut{max-width:220px}
+.dateSource{font-size:12px;color:#537184;margin-top:6px;display:block;line-height:1.55}
+.exportBar{position:sticky;top:6px;z-index:3;box-shadow:0 4px 16px #1637490a}
+.exportBar label{font-size:13px}
+#board{height:clamp(460px,calc(100dvh - 460px),1020px)}
+@media(max-width:760px){.topinner{gap:14px;padding:0 14px;height:58px}.brand{margin:0;gap:4px}.brand small,.light{display:none}.steps{padding:10px 6px;gap:2px;margin-bottom:16px}.steps button{gap:4px;font-size:13px;padding:4px}.steps button span{width:22px;height:22px;font-size:12px}.steps i:after{display:none}main{padding:16px 12px 36px}.tileWall{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile img{height:130px}.tile .tileText{padding:10px}.hline .push{margin:0}.exportBar{position:static}.reviewCols .card img{width:74px;height:72px}#board{height:63dvh}.steps{justify-content:space-between}#search{width:100%}.reviewCols h2{margin-top:20px}}
+#dlg{overflow:auto}
+#dlg .preview{min-width:0}
+#dlg .paper{overflow:auto;min-height:0;min-width:0;overscroll-behavior:contain;scrollbar-color:#8da9b5 #e0e8ec}
+#a4{background:white;box-shadow:0 1px 4px #28455935;outline:1px solid #cbd8de;margin-inline:auto;position:relative}
+#a4 img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+#dlg .pages{justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;overflow:visible;padding:0;font-size:13px;font-variant-numeric:tabular-nums}
+#dlg .pages button{padding:5px 10px}
+#dlg .form{padding:16px 20px;min-width:0}
+#dlg .form .foot{bottom:-16px;padding-block:10px;margin-top:6px}
+#dlg .form h2{margin:0 0 6px}
+#dlg .form label{margin:7px 0 3px}
+#dlg .form input,#dlg .form select{padding:7px 9px}
+#dlg .notice{margin:8px 0;padding:9px}
+#dlg .form .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#dlg .form .two>div{min-width:0}
+@media(max-width:760px){#dlg .preview{height:65dvh;padding:10px;gap:6px}#dlg .pages{gap:4px}#dlg .pages button{font-size:12px;padding:4px 6px}#dlg .form{padding:12px}}
+body.paged main{max-width:1440px;padding:12px 3vw 5px}
+.pageHead .steps{padding:7px 4%;margin-bottom:10px}
+.pageHead .topinner{height:54px}
+.paged #intro{margin:0}
+.paged #intro h1{font-size:20px}
+.paged #intro p{margin:0;font-size:13px}
+.paged #intro input{padding:6px 11px}
+.paged .hline{margin:9px 0;gap:8px}
+.paged .hline button,.paged .hline select,.pager button{font-size:13px;padding:6px 12px}
+.reviewBar,.exportBar{padding:7px 12px}
+.sheet{margin:0 auto;width:100%;max-width:100%;background:#fff;border:1px solid #cedbe3;box-shadow:0 3px 12px #173b5010;padding:12px;border-radius:5px;overflow:auto;scrollbar-width:thin}
+.pager{display:flex;justify-content:center;align-items:center;gap:19px;font-size:13px;font-variant-numeric:tabular-nums;padding:8px 0 4px}
+.sheet .reviewCols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:14px}
+.sheet h2{font-size:15px;margin:0 0 9px}
+.sheet .card{padding:7px;gap:8px;height:96px;margin-bottom:8px;border-radius:9px;font-size:13px}
+.sheet .card img{width:26%;height:78px}
+.sheet .info b{font-size:14px;margin:1px 0}
+.sheet .info small{font-size:12px}
+.sheet .tileWall{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:10px}
+.sheet .tile img{height:124px;padding:6px}
+.sheet .tile .tileText{padding:6px 9px;font-size:13px}
+.sheet .tile .tileText b{margin:1px 0}
+.sheet .tableWrap{overflow:visible;border:0}
+.sheet table{table-layout:fixed;font-size:12px}
+.sheet td,.sheet th{padding:6px 4px;overflow:hidden;text-overflow:ellipsis}
+.sheet td{height:54px}.sheet td img{width:30px;height:38px;margin-right:5px}
+.sheet td .cut{max-width:100%}
+.sheet table :is(th,td):nth-child(1),.sheet table :is(th,td):nth-last-child(2){width:5%}
+.sheet table :is(th,td):nth-child(5){width:26%}
+.sheet td .tag{padding:3px}
+.paged #board{height:max(520px,calc(100dvh - 440px));width:100%}
+.paged .atlas{width:100%;margin:8px auto}
+.paged .atlasTools{padding:6px 10px}
+@media(max-width:740px){
+ .paged #board{height:65dvh}
+ .sheet{padding:8px}
+ .sheet .reviewCols{gap:6px}
+ .sheet .card{height:105px;position:relative;display:block;padding:6px;font-size:12px}
+ .sheet .card img{height:36px;width:36px;float:left;margin-right:4px}
+ .sheet .info b{clear:both;font-size:12px}
+ .sheet .info small{font-size:11px}
+ .sheet .tile img{height:106px}
+ .sheet table :is(th,td):is(:nth-child(3),:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(9),:nth-last-child(2)){display:none}
+ .sheet table :is(th,td):nth-child(5){width:34%}
+ .sheet table :is(th,td):nth-child(1){width:10%}
+ .sheet td img{display:none}
+ .paged #intro p{display:none}
+ .paged #intro input{width:52%}
+ .pageHead .steps button{padding:4px 1px}
+ .paged .hline select{max-width:45%}
+}
+#dlg .form label{margin-top:14px;font-size:14px}
+#dlg .form textarea{padding:9px;resize:none;display:block}
+#dlg .form .foot{margin-top:22px}
+#dlg .form h2{padding:6px 0 12px;border-bottom:1px solid #e2e9ef}
+#dlg .form #alert:empty,#pageNo:empty{display:none}
+#dlg .form input,#dlg .form select{padding:9px}
+@media(max-height:720px){#dlg .form label{margin-top:6px}#dlg .form .foot{margin-top:10px}}
+@media(max-height:790px) and (min-width:741px){
+ .pageHead .steps{padding:3px 4%;margin-bottom:5px}
+ .pageHead .topinner{height:44px}
+ body.paged main{padding-top:6px}
+ .paged #intro p{display:none}
+ .paged .hline{margin:5px 0}
+ .paged .reviewBar{padding-block:4px}
+}
+@media(max-width:740px){
+ .sheet .card{font-size:0;padding:5px}
+ .sheet .card img{float:none;width:100%;height:36px}
+ .sheet .info .tag{padding:1px 3px;font-size:11px}
+ .sheet .info .cut{font-size:11px}
+ .sheet .info small:last-child{display:none}
+ .paged #intro h1{font-size:16px}
+ .paged .hline button,.paged .hline select{padding:5px 7px}
+ .paged .reviewBar small{display:none}
+ .paged .reviewBar button{margin:0}
+}
+#dlg{overflow:hidden;max-height:94dvh}
+.record{display:grid;height:90dvh;grid-template-rows:auto minmax(0,1fr) auto}
+#recordName{font-size:17px;font-weight:600;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap;padding:15px 22px;border-bottom:1px solid #dce6ec;max-height:24dvh;overflow:auto}
+.record .modal{height:auto;min-height:0}
+.record .preview{padding:16px 20px 10px;gap:9px}
+#pageNo{font-size:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;width:100%}
+#pageNo button{padding:4px 8px}
+#pageNo label{margin:0}
+.recordFoot{padding:12px;display:flex;gap:14px;justify-content:center;border-top:1px solid #dae4e8;background:#fff}
+.recordFoot button{min-width:100px}
+button.danger{color:#ae3e36;border-color:#e8beba;background:#fff}
+button.danger:hover{background:#fff4f2;border-color:#d05d53}
+@media(max-width:760px){
+ .record .modal{overflow:auto}
+ #recordName{font-size:14px;padding:10px 12px}
+ .recordFoot{gap:7px;padding:8px}
+ .recordFoot button{min-width:0;flex:1}
+ .topinner{gap:10px}
+ .topinner button{font-size:13px;padding:0 2px}
+}
+/* 仅原图使用纸张比例，工作台按窗口宽度排列 */
+body main,body.paged main,body .topinner{max-width:none;padding-inline:clamp(14px,2.5vw,72px)}
+.paged #subtitle{display:none}
+.sheet{background:transparent;box-shadow:none;border:none;padding:0;overflow:visible}
+.sheet .tileWall{gap:clamp(8px,.8vw,18px);grid-auto-rows:auto}
+/* 每行按最高的证书展开，横版与竖版均按完整宽度显示。 */
+.sheet .tile{container-type:inline-size}
+.sheet .tilePhoto{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;flex:1 0 auto;width:100%;background:#e9f0f4;padding:6px}
+.sheet .tilePhoto img{height:auto;width:100%;max-height:146cqw;min-height:60cqw;padding:0;object-fit:contain;background:transparent}
+.sheet .tile .tileText{padding:10px 14px 12px;line-height:1.45}
+.sheet .tile .tileText b{font-size:1.06em;height:2.9em;margin:4px 0;white-space:normal;display:-webkit-box;line-clamp:2;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.tile button{height:100%;display:flex;flex-direction:column}
+.tile button img,.tile button .tileText{width:100%}
+.sheet .tableWrap{overflow:auto;border:1px solid #d5e2ea}
+.sheet .certName{display:flex;align-items:center;width:100%;max-width:none;gap:8px}
+.certName span{min-width:0}
+.sheet td .certName small{font-weight:400}
+.sheet .reviewCols{gap:22px}
+#dlg{width:96vw;max-width:96vw}
+#dlg .record{height:93dvh}
+.record .modal{grid-template-columns:minmax(0,1.28fr) minmax(440px,1fr)}
+#dlg .recordFields{padding:clamp(12px,1.45vw,32px);display:flex;flex-direction:column;gap:clamp(9px,1.5vh,20px)}
+#dlg .recordFields>div{flex:none}
+#dlg .recordFields .kindCell{display:flex;gap:8px}
+.kindCell>div{flex:1;min-width:0}
+#dlg .recordFields label{margin:0 0 4px;font-size:1em;font-weight:500;color:#304d62}
+#dlg .recordFields input,#dlg .recordFields select,#dlg .recordFields textarea{font-size:1.05em;line-height:1.42;min-height:44px;padding:9px 12px}
+#dlg .recordFields #alert{position:sticky;top:0;z-index:2;color:#982e20;background:#fff1ee;border-radius:6px;padding:6px 10px}
+#dlg [aria-invalid=true]{border-color:#c44835;background:#fff9f8}
+@media(min-width:761px){
+ body{font-size:clamp(16px,1vw,20px)}
+ body small,.sheet .info small,.tile small,.topinner .light,.sheet small,.sheet .tag,.exportBar label{font-size:clamp(14px,.9vw,17px)}
+ .topinner button,.steps button,.pageHead .steps button{font-size:1.08em}
+ .paged #intro h1,h1{font-size:1.46em}
+ #intro input[type=search]{width:clamp(295px,26vw,510px);font-size:1em;padding:8px 14px;height:44px}
+ .paged .hline button,.paged .hline select,.pager button,.tabs button,.atlasTools select,.reviewBar b,.pager{font-size:1em}
+ .paged .hline button,.paged .hline select,.pager button,.tabs button,.atlasTools select{min-height:43px;padding:7px 16px}
+ .hline select{min-width:132px;max-width:280px}
+ .paged .hline{gap:12px;margin:12px 0}
+ .pageHead .topinner{height:62px}
+ .sheet .tile .tileText,.sheet .card{font-size:1em}
+ .sheet .info b,.sheet h2{font-size:1.1em;margin-block:5px}
+ .sheet .card{padding:10px 14px;height:132px;gap:17px;margin-bottom:12px}
+ .sheet .card img{width:clamp(110px,10vw,195px);height:110px}
+ .sheet .tableWrap table{min-width:1100px;font-size:clamp(15px,.95vw,19px)}
+ .sheet td,.sheet th{padding:10px 8px}
+ .sheet td{height:76px}
+ .sheet td img{height:52px;width:58px}
+ .sheet table :is(th,td):nth-child(4),.sheet table :is(th,td):nth-child(6){width:9%}
+ .sheet .tableWrap tr>:nth-child(5){width:28%}
+ #recordName{font-size:1.18em}
+ .recordFoot button{font-size:1.06em;min-width:135px;min-height:46px}
+ #dlg .pages,#pageNo,#pageNo label{font-size:1em}
+ #dlg .pages button,#pageNo button{min-height:38px;padding:5px 13px}
+ .models{max-width:1100px}
+ .pager{padding-top:12px}
+ .pager button{min-width:112px}
+ input[type=checkbox]{width:20px;height:20px}
+}
+@media(min-width:761px) and (max-height:850px){
+ .paged .hline{margin:8px 0}
+ .pageHead .topinner{height:54px}
+ .pageHead .steps{padding-block:4px;margin-bottom:6px}
+ #dlg .recordFields{gap:9px;padding:14px 20px}
+ #dlg .recordFields input,#dlg .recordFields select,#dlg .recordFields textarea{min-height:40px;padding-block:7px}
+ .recordFoot{padding:8px}
+ #recordName{padding-block:10px}
+}
+@media(max-width:760px){
+ .sheet .reviewCols{gap:6px}
+ .sheet .tileWall{gap:9px}
+ .sheet .tile .tileText{padding:8px}
+ .sheet .tile .tileText b{font-size:14px}
+ #dlg .recordFields input,#dlg .recordFields select,#dlg .recordFields textarea{font-size:16px;padding:8px}
+ #dlg .recordFields .kindCell{flex-wrap:wrap}
+ #dlg .recordFields .kindCell>div{flex-basis:90px}
+}
+ .sheet .tile .tileText{min-width:0}
+.sheet .tile .tileText>span{line-height:1.65}
+.sheet .tileCheck{top:auto;left:auto;bottom:8px;right:9px;padding:3px;box-shadow:none}
+.sheet .tile:has(.tileCheck) .tileText>span{padding-right:32px}
+@media(max-width:1050px){
+ .sheet .tileWall{gap:9px}
+ .sheet .tile .tileText{padding:8px;font-size:14px}
+ .sheet .tile .tileText small,.sheet .tile .tag{font-size:12px}
+ .sheet .tile .tag{padding:2px 4px}
+ .sheet .tilePhoto{padding:3px}
+ .sheet .tileCheck{bottom:5px;right:5px}
+}
+@media(max-width:820px){
+ .sheet:has(.tileWall){overflow-x:auto}
+ .sheet .tileWall{min-width:765px}
+}
+
+
+.auditTabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.auditTabs button{font-size:1em;min-height:36px;padding:6px 13px;margin:0}
+.auditTabs button[aria-pressed=true]{background:#087669;color:white;border-color:#087669}
+.auditTabs .pager{margin-left:auto;padding:0;gap:12px}
+.auditWrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1vw,22px);align-items:start}
+.auditPic{display:block;width:100%;border:1px solid #d7e3eb;border-radius:14px;background:white;min-width:0;overflow:hidden;padding:0;text-align:left;font-size:clamp(16px,1vw,20px);line-height:1.45;white-space:normal;font-weight:500}
+.auditPic:hover,.auditPic:focus-visible{border-color:#109481;box-shadow:0 3px 14px #173b5020}
+.auditPic img{width:100%;aspect-ratio:1/1.08;display:block;object-fit:contain;background:#eaf0f4;padding:7px}
+.auditNotes{display:flex;flex-wrap:wrap;gap:6px;padding:11px}
+.auditNotes span{font-size:.94em;color:#087366;background:#e5f6f1;padding:4px 9px;border-radius:6px;overflow-wrap:anywhere}
+.auditNotes.pending span{color:#99520a;background:#fff1db}
+.auditNotes.done span{color:#546b7c;background:#edf3f7}
+#dlg label.suggested{color:#a45b06}
+@media(max-width:1250px){.auditWrap{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:990px){.auditWrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:740px){.auditWrap{grid-template-columns:repeat(2,minmax(0,1fr))}.auditTabs .pager{margin:auto}}
+#dlg #ocrPanel{flex:none;color:#087669;border-top:1px solid #dce6ec;padding-top:9px}
+#ocrPanel summary{cursor:pointer;font-weight:600;line-height:1.8}
+#ocrPanel .ocrActions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+#ocrPanel button{font-size:.94em;padding:5px 12px}
+#dlg #ocrContent{width:100%;height:clamp(145px,24vh,310px);background:#f7fafb;color:#163345;overflow:auto;user-select:text;white-space:pre-wrap;overflow-wrap:anywhere}
+#dlg .recordFields{overflow-y:auto}
+
+#dlg #titleLevels [hidden],#dlg #titleLevels[hidden]{display:none!important}
+#titleLevels button{min-height:34px;padding:5px 12px;font-size:.93em;color:#06776c}
+#titleLevels .titleActions{display:flex;flex-wrap:wrap;gap:8px}
+#titleLevels>div:not(.titleActions){margin-bottom:10px}
+#titleLevels #removeLevel{color:#a23928}
+#auditState,#reviewActions summary{background:#087669;color:white;border-color:#087669;font-weight:600}
+#auditState option{background:white;color:#16344b}
+.auditTools .hline{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;overflow:visible}
+.auditTools .pager{padding:0;margin:0 0 0 auto;gap:10px}
+#reviewActions{position:relative;margin:0;padding:0;border:none;overflow:visible}
+#reviewActions summary{list-style:none;cursor:pointer;padding:10px 16px;border-radius:9px;white-space:nowrap}
+#reviewActions>div{position:absolute;z-index:20;top:calc(100% + 6px);right:0;background:white;border:1px solid #d6e1eb;border-radius:12px;padding:10px;box-shadow:0 8px 24px #1233;width:max-content}
+#reviewActions small{display:block;padding:6px}
+#reviewActions button{display:block;border:0;text-align:left;width:100%;margin:0}
+#reviewActions button:hover{background:#edf7f6}
+@media(max-width:750px){#reviewActions>div{position:fixed;left:5vw;right:5vw;top:25vh;width:auto}}
+#importPolicy,.importProgress{font-size:.94em;line-height:1.6;color:#486276;margin:12px 0}
+.importProgress{padding:8px 14px;border-left:3px solid #087669;background:#e7f4f1;color:#165e56}
+.recognitionBox,.recognitionList{padding:clamp(16px,2vw,28px)}
+.recognitionBox progress{width:100%;height:12px;display:block;accent-color:#087669;margin:20px 0}
+.recognitionStats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.recognitionStats strong,.recognitionStats small,.recognitionRow small{display:block}
+.recognitionStats strong{font-size:1.65em;color:#087669}
+.recognitionRow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+.recognitionRow+.recognitionRow{border-top:1px solid #e3ebef}
+.recognitionRow>div{min-width:0;overflow-wrap:anywhere}
+.recognitionRow .tag{flex:none}
+.recognitionList{margin-top:16px}
+@media(max-width:950px){.steps,.pageHead .steps{padding-inline:8px;gap:5px}.steps button,.pageHead .steps button{padding-inline:4px;gap:5px}}
+@media(max-width:600px){.steps button,.pageHead .steps button{flex-direction:column;font-size:14px;gap:2px}.steps i{margin-bottom:20px}.recognitionStats{grid-template-columns:repeat(2,1fr)}}
+ .exportBar .exportNames{margin-left:auto;display:flex;align-items:center;gap:6px}
+ .exportBar input,.sheet table input[type=checkbox]{width:19px;height:19px;accent-color:#087669;cursor:pointer}
+ .sheet tr:has(td input:checked){background:#e9f8f4}
+ #excelExport{color:#087669;border-color:#98cbc4}
+ @media(max-width:760px){.exportBar .exportNames{margin-left:0}}
+/* 顶部菜单、步骤栏共享同一个滚动位置，切换步骤时尺寸保持一致。 */
+html{scrollbar-gutter:stable;scroll-padding-top:calc(var(--headHeight,132px) + 8px)}
+.pageHead{position:sticky;top:0;z-index:30;background:#f5f8fa;display:flow-root}
+.pageHead .steps{margin-inline:clamp(14px,2.5vw,72px);margin-top:12px}
+body:has(#steps:not([hidden])) main{padding-top:0}
+.exportBar{top:var(--headHeight,132px)}
+@media(max-height:790px){.pageHead .steps{margin-top:6px}}
+</style>
+<div class="pageHead"><header class="topbar"><div class="topinner"><div class="brand"><svg width="35" height="36" viewBox="0 0 36 36" fill="none"><path d="M3 6L18 11L33 6V28L18 33L3 28Z" fill="#65D8C2"/><path d="M18 11V33L33 28V6Z" fill="#349F97"/><path d="M8 2L18 6L28 2" stroke="white" stroke-width="2.5"/></svg><b>拾光</b><small>师生证书管理系统</small></div>
+<button id="home" onclick="nav(lastView)">工作台</button><button id="prefs" onclick="nav(4)">模型设置</button><button id="bin" onclick="nav(5)">回收站</button><span id="modelState" class="light">仅本机识别</span></div></header>
+<nav id="steps" class="steps" aria-label="工作台步骤"><button onclick="nav(0)"><span>1</span>导入</button><i></i><button onclick="nav(6)"><span>2</span>识别</button><i></i><button onclick="nav(1)"><span>3</span>审核</button><i></i><button onclick="nav(2)"><span>4</span>查看</button><i></i><button onclick="nav(3)"><span>5</span>导出</button></nav></div><main><div id="intro" class="row apart"><div><h1 id="heading"></h1><p id="subtitle"></p></div><input id="search" type="search" placeholder="搜索大赛、项目、单位或姓名" oninput="render()"></div><section id="body"></section></main>
+<dialog id="dlg"></dialog><dialog id="batch"></dialog><div id="msg" hidden></div>
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+let trash=[],items=[],kinds={},view=0,queue=[],busy=false,cur,page,tab=0,group='',sub='',scope=true,filter='',timer,tm,tiers=[],tierFilter=""
+function toast(s){if($('dlg').open&&$('alert')){$('alert').textContent=s;return}$('msg').hidden=false;$('msg').textContent=s;clearTimeout(tm);tm=setTimeout(()=>$('msg').hidden=true,4600)}
+async function req(path,d){let form=d instanceof FormData,r=await fetch('/api/'+path,d?{method:'POST',headers:{'X-Workbench':'local',...form?{}:{'Content-Type':'application/json'}},body:form?d:JSON.stringify(d)}:{});let j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.error||(r.status==413?'文件超过 300 MB':'操作未完成，请刷新核对状态'));return j}
+window.onunhandledrejection=e=>{e.preventDefault();toast(e.reason?.message||'操作未完成，请检查服务状态。')}
+let justImported=[],showImport=false,watchImport=false,afterImport=false
+// 只在当前标签保存本批编号，刷新不会重新提交文件。
+try{
+ const ids=JSON.parse(sessionStorage.getItem('shiguang.recent')||'[]')
+ if(Array.isArray(ids))justImported=ids.filter(Number.isSafeInteger)
+}catch{}
+function recognition(b){
+ const batch=new Set(justImported)
+ const members=items.filter(x=>batch.has(x.id))
+ const activeJobs=items.filter(x=>x.state==='working'&&!batch.has(x.id))
+ const rows=(members.length||activeJobs.length)?[...members,...activeJobs]:items.filter(x=>x.state==='review'||x.state==='error'||x.state==='confirmed')
+ const ready=rows.filter(x=>x.state!=='working')
+ const pending=rows.filter(x=>x.state==='working')
+ const waiting=pending.filter(x=>x.awaitingAI).length
+ const count=rows.length
+ if(!count){
+  b.innerHTML='<section class="box blank">'+(busy?'正在接收材料…':'暂无识别任务　<button class="primary" onclick="nav(0)">导入材料</button>')+'</section>'
+  return
+ }
+ const metric=(label,value)=>'<div><small>'+label+'</small><strong>'+value+'</strong></div>'
+ const recent=members.length>0&&!activeJobs.length
+ const heading=recent?'最近一批':pending.length?'正在处理':'在审材料'
+ const row=x=>{
+  const running=x.state==='working'
+  const issue=x.state==='error'||x.aiIssue||x.notes?.length
+  const status=running?(x.awaitingAI?'等待或正在核对':x.progress||'排队或识别中'):x.state==='error'?'读取失败':x.aiIssue?'AI 未完成':x.notes?.length?'需复核':x.state==='archived'?'已归档':x.state==='confirmed'?'已确认':'核查通过'
+  return '<div class="recognitionRow"><div><b>'+esc(x.source)+'</b>'+(x.aiIssue?'<small>'+esc(x.aiIssue)+'</small>':'')+'</div><span class="tag '+(running?'quiet':issue?'warn':'')+'">'+esc(status)+'</span></div>'
+ }
+ b.innerHTML='<section class="box recognitionBox"><div class="row apart"><b role="status">'+heading+'　已处理 '+ready.length+' / '+count+' 份</b><button class="primary" onclick="nav(1)" '+(ready.length?'':'disabled')+'>前往审核 →</button></div><progress aria-label="识别进度" max="'+count+'" value="'+ready.length+'"></progress><div class="recognitionStats">'+metric('排队及本机识别',pending.length-waiting)+metric('排队及 AI 核对',waiting)+metric('AI 已核对',ready.filter(x=>x.advice).length)+metric('需人工复核',ready.filter(x=>x.notes?.length).length)+'</div></section><section class="box recognitionList">'+[...pending,...ready].map(row).join('')+'</section>'
+}
+
+function importStatus(pending,entries){
+ const recent=items.filter(x=>justImported.includes(x.id))
+ const waiting=pending.filter(x=>x.awaitingAI).length
+ const messages=[]
+ if(pending.length){
+  messages.push('本机识别及排队 '+(pending.length-waiting)+' 份'+(waiting?'　AI 核对中 '+waiting+' 份':''))
+  const pdf=pending.find(x=>x.progress&&!x.awaitingAI)
+  if(pdf)messages.push(pdf.progress)
+ }else if(recent.length&&showImport){
+  messages.push('本批 '+recent.length+' 份　AI 已核对 '+recent.filter(x=>x.advice).length+' 份　需复核 '+recent.filter(x=>x.notes?.length).length+' 份')
+ }
+ const issues=entries.filter(x=>x.aiIssue&&!x.edited)
+ if(issues.length)messages.push(issues.length+' 份未完成 AI 核对。'+issues[0].aiIssue)
+ return messages.length?'<p class="importProgress" role="status">'+messages.map(esc).join('　')+'</p>':''
+}
+async function refresh(){let a=await req('list');items=a.items;trash=a.trash||[];$('bin').textContent='回收站'+(trash.length?' ('+trash.length+')':'');kinds=a.kinds;tiers=a.tiers||[]
+ const running=items.some(x=>x.state==='working')
+ if(view===6&&afterImport&&!busy&&justImported.length&&justImported.every(id=>items.some(x=>x.id===id&&x.state!=='working'))){
+  afterImport=false;showImport=watchImport=true;nav(1)
+ }else render()
+ clearTimeout(timer)
+ if(running)timer=setTimeout(refresh,view===6?950:1900)}
+
+function card(x){let bad=x.notes?.length,confirmed=x.state=='confirmed',arch=x.state=='archived';return '<button class="card" onclick="openItem('+x.id+')">'+(x.thumb?'<img loading="lazy" src="/img/'+x.thumb+'">':'')+'<div class="info"><small class="cut">'+esc(x.ym||'年月待核')+'　'+esc(labelKind(x)||'文件')+' · '+esc(x.tier||'范围待核')+'　'+(x.count>1?x.count+' 页':'')+'</small><b title="'+esc(x.title)+'">'+esc([x.title||x.source,x.project,x.subproject].filter(Boolean).join(' · '))+'</b><span class="cut"><span class="tag '+(bad?'warn':confirmed?'':'quiet')+'">'+esc(bad?x.notes[0]:confirmed?'已确认':arch?'已归档':x.dateVerified?'落款复读一致':'核查通过')+'</span>　'+esc(x.level||'')+'</span>'+((x.teachers||x.students||x.organization)?'<small class="cut">'+esc(people(x).join('　'))+'</small>':'')+'</div>›</button>'}
+function list(a){return a.map(card).join('')||'<div class="blank">暂无匹配的成果</div>'}
+const titles=['导入材料','审核材料','查看成果','导出证书','模型设置','回收站','识别进度']
+const hints=['选择图片和 PDF，原件保持不变。','对照原图确认类别和年月。有落款先看落款，无落款再看正文。','平铺、表格和图谱共用筛选条件。勾选已确认的成果即可导出。','勾选已确认或已归档的证书。PDF 按勾选顺序合并，Excel 每份成果一行。','配置保存在本机，在同一系统用户下可跨浏览器使用。']
+let lastView=0,mode=0,year='',statusFilter='',workFilter='',selected=new Set(),visibleIDs=[],withPeople=false,downloading=''
+const formal=x=>['confirmed','archived'].includes(x.state)&&x.kind!=='待核'&&!x.notes?.length
+const labelKind=x=>[x.kind,x.work].filter(Boolean).join(' · ')
+function nav(n){
+ if(n!==6)afterImport=false
+ if(n===1){auditGroup=defaultAuditGroup;leaf=0}else showImport=false
+ view=n
+ document.body.classList.toggle('paged',n>=1&&n<=3)
+ const workflow=n<4||n===6
+ if(workflow)lastView=n
+ $('steps').hidden=!workflow
+ $('home').classList.toggle('on',workflow);$('bin').classList.toggle('on',n===5);$('prefs').classList.toggle('on',n===4)
+ document.querySelectorAll('.steps button').forEach((el,i)=>{const here=[0,6,1,2,3][i]===n;el.classList.toggle('current',here);el.setAttribute('aria-current',here?'step':'false')})
+ $('heading').textContent=titles[n];$('subtitle').textContent=hints[n]||'';$('search').hidden=n===0||n>=4
+ history.replaceState(null,'','#'+(['import','review',['tiles','table','graph'][mode],'export','settings','trash','recognize'][n]))
+ render();window.scrollTo(0,0)
+}
+function options(values,sel,empty){return '<option value="">'+empty+'</option>'+values.map(k=>'<option '+(k===sel?'selected':'')+'>'+esc(k)+'</option>').join('')}
+function chooseMode(i){mode=i;nav(2)}
+function resetFilters(){auditGroup=defaultAuditGroup;leaf=0;filter=year=statusFilter=tierFilter=workFilter=group=sub=$('search').value='';scope=true;render()}
+function toolbar(before="",after=""){
+ const years=[...new Set(items.filter(x=>x.ym).map(x=>x.ym.slice(0,4)))].sort().reverse()
+ return '<div class="hline">'+before+'<select aria-label="类别筛选" onchange="filter=this.value;workFilter=group=sub=\'\';render()">'+options(Object.keys(kinds),filter,'全部类型')+'</select>'+
+ (filter==='著作'?'<select aria-label="著作分类筛选" onchange="workFilter=this.value;render()">'+options(['专利','软著','论文','书'],workFilter,'全部著作')+'</select>':'')+
+ '<select aria-label="范围筛选" onchange="tierFilter=this.value;group=sub=\'\';render()">'+options([...tiers,'范围待核'],tierFilter,'全部范围')+'</select>'+
+ '<select aria-label="年份筛选" onchange="year=this.value;group=sub=\'\';render()">'+options([...years,'年月待核'],year,'全部年份')+'</select>'+
+ (view===2?'<select aria-label="审核状态" onchange="statusFilter=this.value;render()">'+options(['核查通过','需复核','已确认','已归档'],statusFilter,'全部状态')+'</select>':'')+
+ (view!==1||filter||year||tierFilter||workFilter||$('search').value||auditGroup!==defaultAuditGroup?'<button onclick="resetFilters()">重置</button>':'')+after+(view===2?'<div class="tabs push">'+['平铺','表格','图谱'].map((x,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="chooseMode('+i+')">'+x+'</button>').join('')+'</div>':'')+'</div>'
+}
+function statusName(x){return x.state==='archived'?'已归档':x.notes?.length?'需复核':x.state==='confirmed'?'已确认':'核查通过'}
+function tag(x){return '<span class="tag '+(x.notes?.length?'warn':formal(x)?'':'quiet')+'">'+statusName(x)+'</span>'}
+function tick(x){return formal(x)?'<input type="checkbox" aria-label="选择成果 '+x.id+'" onchange="selectRow('+x.id+',this.checked)" '+(selected.has(x.id)?'checked':'')+'>':''}
+function selectRow(id,on){if(on)selected.add(id);else selected.delete(id);render()}
+function selectVisible(on){for(const i of visibleIDs){if(on)selected.add(i);else selected.delete(i)}render()}
+function tiles(a){
+ return '<div class="tileWall">'+a.map(x=>'<article class="tile box '+(selected.has(x.id)?'chosen':'')+'" style="margin:0"><button title="'+esc(fileLabel(x))+'" onclick="openItem('+x.id+')"><span class="tilePhoto"><img src="/preview/'+x.preview+'" alt="'+esc([x.title||x.source,x.project,x.subproject].filter(Boolean).join(' · '))+'"></span><span class="tileText"><small class="cut">'+esc(x.ym||'年月待核')+'　'+esc(labelKind(x))+' · '+esc(x.tier||'范围待核')+'</small><b class="cut">'+esc([x.title||x.source,x.project,x.subproject].filter(Boolean).join(' · '))+'</b><span class="cut">'+tag(x)+'　'+esc(x.level)+'</span></span></button>'+(formal(x)?'<label class="tileCheck">'+tick(x)+'</label>':'')+'</article>').join('')+'</div>'
+}
+function table(a){
+ const withOrg=a.some(x=>x.organization)
+ return '<div class="tableWrap"><table><thead><tr><th>选择</th><th>年月</th><th>类别</th><th>成果范围</th><th>证书名称 / 颁发单位</th><th>成果等级</th><th>教师</th><th>学生</th>'+(withOrg?'<th>单位名称</th>':'')+'<th>页数</th><th>状态</th></tr></thead><tbody>'+a.map(x=>'<tr><td>'+tick(x)+'</td><td title="'+esc(x.dateSource)+'">'+esc(x.ym||'待核')+'</td><td>'+esc(labelKind(x))+'</td><td>'+esc(x.tier||'待核')+'</td><td><button onclick="openItem('+x.id+')" class="certName" title="'+esc(fileLabel(x))+'"><img loading="lazy" src="/img/'+x.thumb+'"><span><b class="cut">'+esc([x.title||x.source,x.project,x.subproject].filter(Boolean).join(' · '))+'</b><small class="cut" title="'+esc(x.issuer)+'">'+esc(x.issuer||'—')+'</small></span></button></td>'+[x.level,x.teachers,x.students,...(withOrg?[x.organization]:[])].map(t=>'<td><span class="cut" title="'+esc(t)+'">'+esc(t||'—')+'</span></td>').join('')+'<td>'+x.chosen.length+'</td><td>'+tag(x)+'</td></tr>').join('')+'</tbody></table></div>'
+}
+let leaf=0,scopeKey='',resizeDelay
+
+const defaultAuditGroup=2
+let auditGroup=defaultAuditGroup
+const auditRanks=new Map()
+function auditCard(x){
+ const labels={'教师姓名、学生姓名或单位名称至少填写一项':'姓名或单位名称','请核对单位名称':'单位名称','请填写落款年月':'落款年月','多页材料需确认页码':'归档页码','请核对文章题目、刊名和页码':'论文题目、刊名及页码','请核对落款单位建议的范围':'成果范围 · 建议'+x.tier,'请核对归档经验建议':'归档经验建议','请选择成果范围':'成果范围','缺少颁发单位':'颁发单位','缺少成果等级':'成果等级','缺少证书名称':'证书名称','请选择正式成果类型':'成果类型'}
+ const notes=[...new Set((x.notes||[]).map(n=>labels[n]||n))]
+ const state=notes.length?'pending':x.state==='confirmed'?'done':''
+ const tags=notes.length?notes:[state==='done'?'已确认':'待确认']
+ const pic=x.preview?'<img loading="lazy" src="/preview/'+encodeURIComponent(x.preview)+'" alt="">':'<span class="blank">无法预览</span>'
+ return '<button class="auditPic" aria-label="'+esc(x.source+' '+tags.join('，'))+'" onclick="openItem('+x.id+')">'+pic+'<span class="auditNotes '+state+'">'+tags.map(n=>'<span>'+esc(n)+'</span>').join('')+'</span></button>'
+}
+document.addEventListener('click',e=>{
+ const menu=$('reviewActions')
+ if(menu&&(!menu.contains(e.target)||e.target.closest('button')))menu.open=false
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('reviewActions'))$('reviewActions').open=false})
+function auditRender(key,a,ok,bad,done){
+ const ranks=[]
+ for(let i=0;i<Math.max(ok.length,bad.length);i++){
+  if(ok[i])ranks.push(ok[i])
+  if(bad[i])ranks.push(bad[i])
+ }
+ for(const x of ranks)if(!auditRanks.has(x.id))auditRanks.set(x.id,auditRanks.size)
+ const group=[ranks.sort((x,y)=>auditRanks.get(x.id)-auditRanks.get(y.id)),ok,bad][auditGroup]
+ const html=paginate(key+'-'+auditGroup,group.length,10,slice=>'<div class="auditWrap">'+(slice(group).map(auditCard).join('')||'<div class="blank">'+(auditGroup===2?'当前没有需人工复核的材料':'暂无匹配材料')+'</div>')+'</div>')
+ const tabs=['全部 '+a.length,'核查通过 '+ok.length,'需人工复核 '+bad.length]
+ const state='<select id="auditState" aria-label="审核状态" onchange="auditGroup=Number(this.value);render()">'+tabs.map((t,i)=>'<option value="'+i+'" '+(auditGroup===i?'selected':'')+'>'+t+'</option>').join('')+'</select>'
+ const actions='<details id="reviewActions"><summary>批量操作 ▾</summary><div><small>当前筛选范围 · 跨审核状态</small><button onclick="batchOpen()" '+(batchIds.length?'':'disabled')+'>重新核对文字</button><button onclick="confirmPassed()" '+(passedRows.length?'':'disabled')+'>确认通过项（'+passedRows.length+'）</button><button onclick="archive()" '+(done.length?'':'disabled')+'>归档已确认项（'+done.length+'）</button></div></details>'
+ return '<div class="auditTools">'+toolbar(state,actions+(group.length>10?html.slice(html.indexOf('<nav')):''))+'</div>'+(group.length>10?html:html.slice(0,html.indexOf('<nav')))
+}
+function turnPage(delta){
+ leaf+=delta
+ render()
+ if(view===1||view===2&&mode===0)window.scrollTo(0,0)
+}
+function paginate(key,total,capacity,draw){
+ if(key!==scopeKey){scopeKey=key;leaf=0}
+ const count=Math.max(1,Math.ceil(total/capacity))
+ leaf=Math.max(0,Math.min(count-1,leaf))
+ const start=leaf*capacity
+ const slice=a=>a.slice(start,start+capacity)
+ return '<section class="sheet">'+draw(slice)+'</section><nav class="pager" aria-label="材料翻页"><button onclick="turnPage(-1)" '+(leaf===0?'disabled':'')+'>上一页</button><span aria-live="polite">第 '+(leaf+1)+' / '+count+' 页</span><button onclick="turnPage(1)" '+(leaf===count-1?'disabled':'')+'>下一页</button></nav>'
+}
+window.addEventListener('resize',()=>{
+ clearTimeout(resizeDelay)
+ resizeDelay=setTimeout(()=>{if($('dlg').open)magnify(zoomSize);if(view>=2&&view<=3)render()},100)
+})
+function render(){
+ graphObserver?.disconnect()
+ const b=$('body')
+ $('modelState').textContent=active?vendors[active].name+' 已配置':'仅本机识别'
+ if(view===6)return recognition(b)
+ if(view===5)return showTrash()
+ if(view===4){if(!$('model'))settings();return}
+ const q=$('search').value.toLowerCase().trim()
+ const all=items.filter(x=>[x.title,x.project,x.subproject,x.issuer,x.source,x.kind,x.work,x.tier,x.level,x.ym,x.teachers,x.students,x.organization,x.remark,...(x.files||[])].join(' ').toLowerCase().includes(q)&&(!filter||filter===x.kind)&&(!tierFilter||(x.tier||'范围待核')===tierFilter)&&(!year||year===(x.ym?.slice(0,4)||'年月待核'))&&(!workFilter||x.work===workFilter)&&(view!==2||!statusFilter||statusName(x)===statusFilter))
+ const key=JSON.stringify([view,mode,q,filter,workFilter,tierFilter,year,statusFilter])
+ const narrow=innerWidth<=760
+ const height=Math.max(340,innerHeight-(view===3?430:innerHeight<830?350:390))
+
+ const tableSize=Math.max(3,Math.floor((height-56)/76))
+ const tileColumns=5,tileRows=3,tileSize=tileColumns*tileRows
+ b.style.setProperty('--cols',tileColumns)
+ const pending=items.filter(x=>x.state==='working')
+ const shown=all.filter(x=>x.thumb)
+ const ready=items.filter(formal)
+ const eligible=new Set(ready.map(x=>x.id))
+ for(const id of selected)if(!eligible.has(id))selected.delete(id)
+ visibleIDs=shown.filter(formal).map(x=>x.id)
+ if(view===1){
+  const a=all.filter(x=>['review','error','confirmed'].includes(x.state)),ok=a.filter(x=>!x.notes?.length),bad=a.filter(x=>x.notes?.length)
+  batchIds=a.filter(x=>x.state==='review').map(x=>x.id)
+  passedRows=ok.filter(x=>x.state==='review'&&x.revision)
+  const done=ok.filter(x=>x.state==='confirmed')
+  if(watchImport&&showImport&&!busy&&!pending.length&&justImported.length&&justImported.every(id=>items.some(x=>x.id===id))){
+   if(!bad.length&&auditGroup===defaultAuditGroup)auditGroup=1
+   watchImport=false
+  }
+  b.innerHTML=importStatus(pending,a)+auditRender(key,a,ok,bad,done)
+
+  return
+ }
+ const controls='<button onclick="selectVisible(true)" '+(visibleIDs.length?'':'disabled')+'>全选筛选结果（跨页）</button><button onclick="selected.clear();render()" '+(selected.size?'':'disabled')+'>清空选择</button>'
+ if(view===2){
+   b.innerHTML=toolbar()+'<div class="hline"><b>'+shown.length+' 项成果</b><small>已选 '+selected.size+' 项</small>'+(mode!==2?controls:'')+'<button class="primary push" onclick="nav(3)">前往导出 →</button></div><div id="display"></div>'
+   if(mode===2)return graph(shown)
+   $('display').innerHTML=!shown.length?'<div class="blank">暂无匹配的成果</div>':paginate(key,shown.length,mode===0?tileSize:tableSize,slice=>mode===0?tiles(slice(shown)):table(slice(shown)))
+
+   return
+ }
+ if(view===3){
+   let a=shown.filter(formal),unshown=[...selected].filter(i=>!visibleIDs.includes(i)).length
+   const totalPages=ready.reduce((n,x)=>n+(selected.has(x.id)?x.chosen.length:0),0)
+   const blocked=(!selected.size||downloading)?' disabled':''
+   b.innerHTML=toolbar()+'<div class="hline exportBar"><b>已选 '+selected.size+' 份 · '+totalPages+' 页</b>'+controls+
+    '<label class="exportNames"><input type="checkbox" '+(withPeople?'checked':'')+' onchange="withPeople=this.checked"> Excel 包含师生姓名</label>'+
+    '<button id="excelExport" onclick="downloadSelection(\'xlsx\')"'+blocked+'>'+(downloading==='xlsx'?'生成中…':'导出 Excel')+'</button>'+
+    '<button id="pdfExport" class="primary" onclick="downloadSelection(\'pdf\')"'+blocked+'>'+(downloading==='pdf'?'生成中…':'导出 PDF')+'</button></div>'+
+    '<div class="hline"><b>可选 '+a.length+' 份</b><small>PDF 保留证书原有文字与姓名，Excel 包含单位名称。</small><button class="push" id="saveZip" onclick="backupAll()">导出整库迁移包</button>'+(unshown?'<span class="tag warn">另有 '+unshown+' 项已选成果不在当前筛选中</span>':'')+'</div>'+
+    (a.length?paginate(key,a.length,tableSize,slice=>table(slice(a))):'<div class="blank">暂无可导出的成果。<button onclick="resetFilters();nav(1)">去审核</button></div>')
+   return
+ }
+ const route=active?{provider:active,model:slots[active].model}:null
+ const disclosure=route?'<p id="importPolicy">点击开始识别即同意将筛选后的 OCR 文字发给 '+vendors[active].name+' 核对，可能计费。原图和文件名仅留在本机，自动遮盖姓名等信息可能有遗漏，请仅导入获准处理的材料。</p>':''
+ b.innerHTML='<div id="drop" class="box row" tabindex="0" role="button" aria-label="选择材料"><input type="file" id="pick" hidden multiple accept=".pdf,.png,.jpg,.jpeg"><span class="ico"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V3M6 9l6-6 6 6M3 15v6h18v-6"/></svg></span><b>拖入文件，或点击选择</b><small>支持多选 JPG、PNG、PDF　·　PDF 按 300 DPI 逐页转图　·　不接收文件夹</small><button id="browse">选择文件</button></div>'+disclosure+'<div class="hline"><h2>待导入 · '+queue.length+'</h2><small>'+items.length+' 份材料已在工作台</small><button class="push" onclick="chooseBackup()" id="restoreZip">导入迁移包</button><input type="file" id="restoreFile" hidden accept=".zip" onchange="restoreBackup(this.files[0])"><button onclick="nav(6)">识别进度</button>'+(queue.length?'<button id="clear">清空</button>':'')+'<button id="run" class="primary" '+(busy||!queue.length?'disabled':'')+'>'+(busy?'导入中…':route?'开始识别 · '+vendors[route.provider].name+' →':'开始识别 →')+'</button></div>'+queue.map((f,i)=>'<div class="row queueItem"><b class="cut">'+esc(f.name)+'</b><small>'+(f.size/1048576).toFixed(2)+' MB</small><button '+(busy?'disabled':'')+' onclick="queue.splice('+i+',1);render()">移除</button></div>').join('')
+ $('browse').onclick=()=>{if(!busy)$('pick').click()}
+ $('drop').onkeydown=e=>{if(e.key==='Enter'&&e.target===$('drop'))$('browse').click()}
+ let d=$('drop');d.onclick=e=>{if(!e.target.closest('button,input')&&!busy)$('pick').click()};$('pick').onchange=e=>add(e.target.files);d.ondragover=e=>{e.preventDefault();d.classList.add('over')};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();if([...e.dataTransfer.items].some(x=>x.webkitGetAsEntry?.()?.isDirectory))return toast('请直接选择文件，暂不接收文件夹');add(e.dataTransfer.files)}
+ if($('clear'))$('clear').onclick=()=>{if(!busy){queue=[];render()}};$('run').onclick=()=>upload(route)
+}
+function add(files){if(busy)return;for(let f of files){if(!/\.(png|jpe?g|pdf)$/i.test(f.name)||f.size>300*1024**2||!f.size){toast('已跳过不支持、空白或过大的文件');continue}if(!queue.some(v=>v.name==f.name&&v.size==f.size&&v.lastModified==f.lastModified))queue.push(f)}render()}
+async function upload(route){
+ if(busy||!queue.length)return
+ busy=true;justImported=[];render()
+ const batch=crypto.randomUUID()
+ try{while(queue.length){
+   let d=new FormData();d.append('file',queue[0])
+   if(route){
+    d.append('provider',route.provider);d.append('model',route.model)
+    d.append('auto','approved');d.append('batch',batch)
+   }
+   const result=await req('upload',d)
+   justImported.push(result.id);queue.shift()
+   try{sessionStorage.setItem('shiguang.recent',JSON.stringify(justImported))}catch{}
+  }
+  if(view===0){resetFilters();afterImport=true;nav(6)}
+ }finally{busy=false;await refresh()}
+}
+let passedRows=[]
+async function confirmPassed(){
+
+ const rows=passedRows.slice()
+ if(!rows.length)return
+ if(!confirm('确认当前筛选下全部 '+rows.length+' 份核查通过的材料（含其他页）？\n确认后仍可修改，本次不会归档或导出。'))return
+ try{
+  const r=await req('confirm-batch',{rows:rows.map(({id,revision})=>({id,revision}))})
+  toast('已确认 '+r.count+' 份，可在查看页勾选导出')
+ }catch(e){toast(e.message)}finally{await refresh()}
+}
+async function archive(){
+
+ const ids=visibleIDs.filter(i=>items.some(x=>x.id===i&&x.state==='confirmed'))
+ if(ids.length&&confirm('将当前筛选范围中 '+ids.length+' 项已确认成果归档为图片和知识库笔记？归档后将只读。')){
+  try{const r=await req('archive',{ids});toast('已归档 '+r.count+' 项成果')}finally{await refresh()}
+ }
+}
+let migrating=false
+function migrationStatus(message){
+ let bar=$('migrationStatus')
+ if(!message){bar?.remove();return}
+ if(!bar){
+  bar=document.createElement('p');bar.id='migrationStatus';bar.className='importProgress'
+  bar.setAttribute('role','status');$('body').before(bar)
+ }
+ bar.textContent=message
+}
+function chooseBackup(){
+ if(migrating||busy)return toast('请等待当前操作完成。')
+ const input=$('restoreFile')
+ input.value='';input.click()
+}
+async function backupAll(){
+ if(migrating)return
+ if(!confirm('导出整个资料库？\n包含全部成果、原图、识别文字、审核记录、归档笔记和回收站，与当前勾选无关。\n迁移包未加密，请妥善保管。不会打包 API 密钥。'))return
+ migrating=true
+ let output
+ try{
+  const name='拾光迁移包_'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'.zip'
+  const handle=window.showSaveFilePicker?await showSaveFilePicker({suggestedName:name,types:[{description:'拾光迁移包',accept:{'application/zip':['.zip']}}]}):null
+  migrationStatus('正在本机校验和打包整个资料库，请保持页面打开…')
+  const res=await fetch('/api/migration/export',{method:'POST',headers:{'X-Workbench':'local'}})
+  if(!res.ok)throw Error((await res.json()).error)
+  if(handle){
+   output=await handle.createWritable()
+   await res.body.pipeTo(output)
+  }else{
+   const link=document.createElement('a')
+   link.href=URL.createObjectURL(await res.blob());link.download=name;link.click()
+   setTimeout(()=>URL.revokeObjectURL(link.href),120000)
+  }
+  toast('整库迁移包已生成，请在新电脑的「导入」页选择「导入迁移包」。')
+ }catch(e){if(e.name!=='AbortError')alert(e.message||'生成迁移包失败。')}
+ finally{migrationStatus('');migrating=false}
+}
+async function restoreBackup(file){
+ if(!file||migrating||busy)return
+ if(!file.name.toLowerCase().endsWith('.zip')||file.size>8*1024**3)return toast('请选择 8 GB 以内的拾光迁移包。')
+ if(!confirm('在空资料库恢复「'+file.name+'」？\n仅使用自己导出的可信迁移包。恢复不会覆盖已有材料，不会调用模型。'))return
+ migrating=true
+ try{
+  migrationStatus('正在校验迁移包并恢复资料，请保持页面打开…')
+  const res=await fetch('/api/migration/import',{method:'POST',headers:{'X-Workbench':'local','X-Restore':'empty','Content-Type':'application/zip'},body:file})
+  const data=await res.json().catch(()=>({}))
+  if(!res.ok)throw Error(data.error||'迁移包过大或恢复失败。')
+  justImported=[];selected.clear()
+  try{sessionStorage.removeItem('shiguang.recent')}catch{}
+  await refresh();resetFilters();mode=0;nav(2)
+  alert('恢复完成。成果 '+data.count+' 份，回收站 '+data.trash+' 份。模型密钥需在新电脑单独配置。')
+ }catch(e){alert(e.message)}
+ finally{migrationStatus('');migrating=false}
+}
+async function downloadSelection(format){
+ const ids=[...selected],people=format==='xlsx'&&withPeople
+ if(!ids.length||downloading)return
+ const extra=ids.filter(i=>!visibleIDs.includes(i)).length
+ const label=format==='pdf'?'PDF 证书合集':'Excel 成果清单'
+ const privacy=format==='pdf'?'PDF 保留原图中的姓名等信息。':people?'表格将包含教师和学生姓名。':'表格不单列师生姓名。'
+ if(!confirm('将 '+ids.length+' 份成果导出为 '+label+'？'+(extra?'\n其中 '+extra+' 份不在当前筛选范围内。':'')+'\n'+privacy))return
+ downloading=format;render()
+ try{
+  const res=await fetch('/api/export',{method:'POST',headers:{'X-Workbench':'local','Content-Type':'application/json'},body:JSON.stringify({ids,format,people})})
+  if(!res.ok)throw Error((await res.json().catch(()=>({}))).error||'导出失败，请刷新后重试。')
+  const url=URL.createObjectURL(await res.blob()),a=document.createElement('a')
+  a.download=(format==='pdf'?'证书合集_':'成果清单_')+new Date().toISOString().slice(0,10)+'.'+format
+  a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+  toast('已生成 '+ids.length+' 项成果，请查看浏览器下载。')
+ }finally{downloading='';render()}
+}
+function input(k,label,max,placeholder=''){return '<label id="l'+k+'" for="'+k+'">'+label+'</label><input id="'+k+'" maxlength="'+max+'" placeholder="'+placeholder+'" value="'+esc(cur[k])+'">'}
+function showTrash(){
+ const states={confirmed:'已确认',review:'审核中',archived:'已归档',error:'读取失败'}
+ $('body').innerHTML='<div class="hline"><b>'+trash.length+' 份</b><button class="danger push" '+(!trash.length?'disabled':'')+' onclick="emptyTrash()">清空回收站</button></div>'+
+ (trash.map((x,i)=>'<article class="row queueItem"><div style="flex:1;min-width:0;overflow-wrap:anywhere"><b>'+esc(x.source)+'</b><br><small>'+states[x.previous]+' · '+new Date(x.deletedAt.replace(" ","T")+"Z").toLocaleString('zh-CN')+'</small></div><button onclick="recover('+i+')">恢复</button></article>').join('')||'<div class="blank">回收站为空</div>')
+}
+async function recover(i){
+ const x=trash[i]
+ try{await req('trash/restore',{token:x.token});await refresh();toast('已恢复到原状态')}catch(e){toast(e.message);await refresh()}
+}
+async function emptyTrash(){
+ const tokens=trash.map(x=>x.token)
+ if(!tokens.length||!confirm('永久清空回收站中的 '+tokens.length+' 份材料？此操作无法撤销。原件和已归档、已导出的文件会保留。'))return
+ try{
+   let r=await req('trash/empty',{tokens,confirmed:true})
+   toast(r.remaining?'记录已清空，有 '+r.remaining+' 个缓存文件未能清理。':'回收站已清空')
+ }catch(e){toast(e.message)}finally{await refresh()}
+}
+async function removeItem(a){
+ if(!confirm('将「'+a.source+'」移到回收站？可恢复上次保存的内容。'+(a.state==='archived'?'知识库中的文件会保留。':'')))return
+ await req('item/'+a.id+'/trash',{})
+ if($('dlg').open)$('dlg').close()
+ await refresh();toast('已移入回收站')
+}
+async function openItem(id){
+ cur=await req('item/'+id);let a=cur,ro=a.state=='archived';page=a.chosen?.[0]||0
+ if(a.state==='error')return removeItem(a)
+ $('dlg').innerHTML='<div class="record"><header id="recordName">'+esc(a.source)+'</header><div class="modal"><div class="preview"><div class="paper" id="paper"><div id="a4"><img id="photo" alt="成果原图" onclick="magnify(zoomSize===1?2:1)"></div></div><div id="pages" class="pages"></div><div class="row apart"><span id="pageNo"></span></div></div><div class="form recordFields"><div id="alert" role="alert"></div>'+
+ '<div><label for="title">证书名称</label><textarea id="title" rows="2" maxlength="70" required>'+esc(a.title)+'</textarea></div>'+
+ '<div id="titleLevels" hidden><div id="projectRow">'+input('project','二级标题',80)+'</div><div id="subprojectRow">'+input('subproject','三级标题',80)+'</div><div class="titleActions"><button type="button" id="addLevel"></button><button type="button" id="removeLevel"></button><button type="button" id="splitLevel">按原图拆分</button></div></div><div>'+input('issuer','颁发单位',120)+'</div>'+
+ '<div class="two"><div class="kindCell"><div><label for="kind">成果类型</label><select id="kind" required>'+Object.keys(kinds).map(k=>'<option '+(a.kind==k?'selected':'')+'>'+k+'</option>').join('')+'</select></div><div id="book"><label for="work">著作分类</label><select id="work">'+options(['专利','软著','论文','书'],a.work,'请选择')+'</select></div></div><div><label for="ym">落款年月</label><input type="month" id="ym" required value="'+esc(a.ym)+'"></div></div>'+
+ '<div class="two"><div><label for="tier">成果范围</label><select id="tier" required>'+options(tiers,a.tier,'请选择')+'</select></div><div>'+input('level','成果等级',32)+'</div></div>'+
+ '<div>'+input('teachers','教师姓名',180)+'</div><div>'+input('students','学生姓名',180)+'</div><div>'+input('organization','单位名称（选填）',120)+'</div><details id="ocrPanel"><summary>OCR 识别文字<span id="ocrPage"></span></summary><div class="ocrActions"><small id="ocrStatus" role="status"></small><button type="button" id="ocrCopy" onclick="copyOcr()">复制本页</button></div><textarea id="ocrContent" readonly spellcheck="false" aria-label="本页 OCR 识别文字" placeholder="本页未识别到文字" onselect="ocrSelection()" onkeyup="ocrSelection()" onpointerup="ocrSelection()"></textarea></details></div></div><footer class="recordFoot">'+(ro?'<button onclick="$(\'dlg\').close()">返回</button>':'<button onclick="act(\'draft\')">暂存</button><button class="primary" onclick="act(\'confirm\')">确认</button>')+'<button class="danger" onclick="act(\'trash\')">删除</button></footer></div>'
+ if(!ro){
+  const tier=$('tier'),issuer=$('issuer'),label=$('dlg').querySelector('label[for=tier]')
+  let manual=a.tierSource==='人工核对'||!!a.edited
+  const mark=msg=>{label.textContent='成果范围'+msg;label.classList.toggle('suggested',!!msg)}
+  if(a.zoneHint)mark(' · 赛区建议'+a.zoneHint)
+  else if(a.tierSource==='证书赛区')mark(' · 赛区识别')
+  else if(a.tierSource==='落款单位建议')mark(' · 落款建议')
+  else if(a.tierSource==='归档经验建议')mark(' · 归档建议')
+  tier.onchange=()=>{manual=true;mark('')}
+  issuer.onchange=async()=>{
+   if(manual||tier.value&&a.tierSource!=='落款单位建议')return
+   const value=issuer.value
+   const result=await req('issuer-tier',{issuer:value})
+   if(cur!==a||manual||issuer.value!==value)return
+   tier.value=result.tier
+   a.tierSource='落款单位建议'
+   mark(result.tier?' · 落款建议':'')
+  }
+ }
+ $('ocrPanel').ontoggle=e=>{if(e.target.open)e.target.scrollIntoView({block:'nearest'})}
+ $('dlg').setAttribute('aria-labelledby','recordName')
+ $('dlg').oncancel=e=>{if(!ro){
+  e.preventDefault()
+  if(a.projectSplit&&!$('subproject').value&&$('title').value===a.title.replace(a.projectSplit,'').trim()&&$('project').value===a.projectSplit&&['ym','issuer','kind','work','tier','level','students','teachers','organization'].every(k=>$(k).value===(a[k]||''))&&JSON.stringify(initialPages)===JSON.stringify(a.chosen))$('dlg').close()
+  else act('draft')
+ }}
+ 
+ if(a.projectSplit){
+  $('project').value=a.projectSplit
+  $('title').value=a.title.replace(a.projectSplit,'').trim()
+ }
+ titleDepth=$('subproject').value?3:$('project').value?2:1
+ $('addLevel').onclick=()=>{
+  titleDepth=Math.min(3,titleDepth+1);preview()
+  $(titleDepth===2?'project':'subproject').focus()
+ }
+ $('removeLevel').onclick=()=>{
+  const field=$(titleDepth===3?'subproject':'project')
+  if(field.value.trim()&&!confirm('确定移除该级标题及其内容？'))return
+  field.value='';titleDepth--;preview()
+ }
+ $('splitLevel').onclick=()=>{
+  if(!confirm('按原图填写以下标题？\n二级　'+a.titlePair[0]+'\n三级　'+a.titlePair[1]))return
+  $('project').value=a.titlePair[0];$('subproject').value=a.titlePair[1]
+  titleDepth=3;preview()
+ }
+ $('issuer').required=$('level').required=true
+ if(ro){document.querySelectorAll('#dlg input,#dlg select,#dlg textarea:not(#ocrContent)').forEach(x=>x.disabled=true)}
+ initialPages=[...a.chosen];$('dlg').oninput=preview;preview();showPage(page);$('dlg').showModal()
+}
+let initialPages=[],zoomSize=1
+function magnify(z,reset=false){
+ const box=$('paper'),frame=$('a4'),im=$('photo')
+ if(!box||!im)return
+ const ratio=im.naturalWidth>im.naturalHeight?297/210:210/297
+ const cx=(box.scrollLeft+box.clientWidth/2)/Math.max(box.scrollWidth,1)
+ const cy=(box.scrollTop+box.clientHeight/2)/Math.max(box.scrollHeight,1)
+ zoomSize=Math.min(4,Math.max(1,z))
+ const w=Math.max(1,Math.floor(Math.min(box.offsetWidth-6,(box.offsetHeight-6)*ratio)*zoomSize))
+ frame.style.width=w+'px';frame.style.aspectRatio=String(ratio)
+ frame.style.marginBlock=Math.max(0,(box.clientHeight-w/ratio)/2)+'px'
+ im.style.cursor=zoomSize===1?'zoom-in':'zoom-out'
+ $('scaleText').textContent=Math.round(zoomSize*100)+'%'
+ $('reduce').disabled=zoomSize===1;$('enlarge').disabled=zoomSize===4
+ box.scrollLeft=reset?0:cx*box.scrollWidth-box.clientWidth/2
+ box.scrollTop=reset?0:cy*box.scrollHeight-box.clientHeight/2
+}
+function showOcr(n){
+ const text=$('ocrContent')
+ text.value=(cur.pages[n].lines||[]).map(line=>line[0]).filter(t=>t&&t.trim()).join('\n')
+ text.setSelectionRange(0,0)
+ text.scrollTop=0
+ $('ocrPage').textContent=cur.pages.length>1?' · 第 '+(n+1)+' 页':''
+ $('ocrCopy').disabled=!text.value
+ $('ocrCopy').textContent='复制本页'
+ $('ocrStatus').textContent=''
+}
+function ocrSelection(){
+ const text=$('ocrContent')
+ $('ocrCopy').textContent=text.selectionStart===text.selectionEnd?'复制本页':'复制选中'
+}
+async function copyOcr(){
+ const text=$('ocrContent'),status=$('ocrStatus'),n=page
+ const start=text.selectionStart,end=text.selectionEnd
+ const content=start===end?text.value:text.value.slice(start,end)
+ if(!content)return
+ try{
+  await navigator.clipboard.writeText(content)
+  if(page===n)status.textContent=start===end?'已复制本页':'已复制选中文字'
+ }catch{
+  if(page!==n||!text.isConnected)return
+  text.focus()
+  text.setSelectionRange(start===end?0:start,start===end?text.value.length:end)
+  status.textContent='已选中，请按 Ctrl+C 复制'
+ }
+}
+function showPage(n){
+ showOcr(n)
+ page=n;let a=cur;$('photo').onload=()=>magnify(1,true);$('photo').src='/img/'+a.pages[n].file;$('photo').className=''
+ $('pages').innerHTML='<button aria-label="上一页原图" '+(!n?'disabled':'')+' onclick="showPage(page-1)">上一页</button><span>'+(n+1)+' / '+a.pages.length+'</span><button aria-label="下一页原图" '+(n+1>=a.pages.length?'disabled':'')+' onclick="showPage(page+1)">下一页</button><button id="reduce" aria-label="缩小原图" onclick="magnify(zoomSize-.25)">−</button><span id="scaleText">100%</span><button id="enlarge" aria-label="放大原图" onclick="magnify(zoomSize+.25)">＋</button><button onclick="magnify(1,true)">适应纸张</button>'
+ requestAnimationFrame(()=>{if($('dlg').open)magnify(1,true)})
+ $('pageNo').innerHTML=a.pages.length>1&&a.state!='archived'?'<label><input type="checkbox" onchange="togglePage(this.checked)" '+(a.chosen.includes(n)?'checked':'')+'> 归档本页　已选 '+a.chosen.length+' / '+a.pages.length+'</label><button onclick="cur.chosen=[page];showPage(page);preview()">仅本页</button> <button onclick="cur.chosen=cur.pages.map((p,i)=>i);showPage(page);preview()">全选</button> <button onclick="act(\'split\')">逐页拆分</button>':''
+}
+function togglePage(yes){if(yes)cur.chosen.push(page);else cur.chosen=cur.chosen.filter(x=>x!=page);showPage(page);preview()}
+let titleDepth=1
+function preview(){
+ const student=['指导','竞赛'].includes($('kind').value),locked=cur.state==='archived'
+ $('titleLevels').hidden=!student||(locked&&titleDepth===1)
+ $('projectRow').hidden=titleDepth<2
+ $('subprojectRow').hidden=titleDepth<3
+ $('addLevel').hidden=locked||titleDepth===3
+ $('addLevel').textContent=titleDepth===1?'＋ 添加二级标题':'＋ 添加三级标题'
+ $('removeLevel').hidden=locked||titleDepth===1
+ $('removeLevel').textContent=titleDepth===3?'移除三级标题':'移除二级标题'
+ $('splitLevel').hidden=locked||!cur.titlePair||titleDepth===3||$('title').value!==cur.title
+ $('dlg').querySelector('label[for=title]').textContent=student?'大赛名称':'证书名称'
+ const book=$('kind').value==='著作'
+ $('book').hidden=!book;$('work').required=book
+ $('level').required=!book
+ $('level').parentElement.hidden=book
+ $('tier').parentElement.style.gridColumn=book?'1 / -1':''
+ $('alert').textContent=''
+ document.querySelectorAll('#dlg [aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'))
+}
+function checkRecord(d){
+ const fields=[['title','证书名称'],['issuer','颁发单位'],['kind','成果类型'],['ym','落款年月'],['tier','成果范围'],['level','成果等级']]
+ if(['指导','竞赛'].includes(d.kind))fields[0][1]='大赛名称'
+ if(d.kind==='著作'){fields.pop();fields.splice(3,0,['work','著作分类'])}
+ let invalid=fields.filter(([k])=>['','待核','待填','未填写'].includes(d[k].trim()))
+ if(![d.teachers,d.students,d.organization].some(v=>/[^\s、，,;；]/.test(v)&&!['待核','待填','未填写'].includes(v.trim()))){
+   invalid.push(['teachers','姓名或单位名称'])
+   $('organization').setAttribute('aria-invalid','true')
+   $('students').setAttribute('aria-invalid','true')
+ }
+ if(!invalid.length)return true
+ for(const [k] of invalid)$(k).setAttribute('aria-invalid','true')
+ const msg=invalid.length===1&&invalid[0][0]==='teachers'?'教师姓名、学生姓名或单位名称至少填写一项。':'请补齐'+invalid.map(x=>x[1]).join('、')+'。'
+ toast(d.kind==='待核'?'待核材料可以存草稿，请先选择正式成果类型。':msg)
+ $(invalid[0][0]).focus()
+ return false
+}
+let saving=false
+async function act(name){
+ if(saving)return
+ saving=true
+ try{await submitItem(name)}catch(e){toast(e.message)}finally{saving=false}
+}
+async function submitItem(name){if(name==='trash')return removeItem(cur);if(name=='split'&&!confirm('将全部页面拆成独立材料重新核查？当前编辑会丢弃。'))return;if(!cur.chosen.length&&['draft','confirm'].includes(name))return toast('至少选择一页')
+ let d={chosen:cur.chosen};for(let k of ['ym','title','project','subproject','issuer','level','kind','work','tier','teachers','students','organization'])d[k]=$(k).value.replace(/[\r\n]+/g,' ')
+ if(!['指导','竞赛'].includes(d.kind))d.project=d.subproject=''
+ if(d.subproject.trim()&&!d.project.trim()){$('alert').textContent='请先填写二级标题';$('project').focus();return}
+ if(d.kind==='著作')d.level=''
+ if(name==='confirm'&&!checkRecord(d))return
+ if(name==='draft'&&Object.keys(d).every(k=>k==='chosen'?JSON.stringify([...d.chosen].sort((a,b)=>a-b))===JSON.stringify(initialPages):d[k]===(cur[k]||''))){
+  $('dlg').close();return
+ }
+ d.editVersion=items.find(x=>x.id===cur.id)?.editVersion;await req('item/'+cur.id+'/'+name,d);$('dlg').close();await refresh();toast(name=='confirm'?'已确认':name==='draft'?'已暂存':'已更新工作台')}
+const vendors={
+
+ glm:{name:'智谱 GLM',host:'open.bigmodel.cn',models:['glm-4.7-flash'],url:'https://open.bigmodel.cn/usercenter/apikeys'},
+ deepseek:{name:'DeepSeek',host:'api.deepseek.com',models:['deepseek-flash','deepseek-v4-pro'],url:'https://platform.deepseek.com/api_keys'}
+}
+const slots={glm:{model:'glm-4.7-flash',saved:false},deepseek:{model:'deepseek-flash',saved:false}}
+let active='',choice='glm',testing=false
+function fee(v){return vendors[v].name+' 可能按量计费，请留意账户额度。'}
+function settings(){
+ const v=vendors[choice],slot=slots[choice]
+ $('body').innerHTML='<div class="box form models"><div class="row apart"><h2>导入时自动核对</h2><span class="tag '+(active?'':'quiet')+'">'+(active?'已启用 · '+vendors[active].name:'未启用 · 仅本机识别')+'</span></div>'+
+ '<div class="two">'+Object.entries(vendors).map(([id,s],i)=>'<button class="provider '+(choice===id?'active':'')+'" aria-pressed="'+(choice===id)+'" onclick="selectVendor(\''+id+'\')"><span class="badge">'+(i?'D':'G')+'</span><div>'+s.name+'<small>'+s.host+'</small></div></button>').join('')+'</div>'+
+ '<label for="model">模型</label><select id="model" '+(testing?'disabled':'')+'>'+v.models.map(m=>'<option '+(m===slot.model?'selected':'')+'>'+m+'</option>').join('')+'</select>'+
+ '<div class="keyline"><label for="key">'+v.name+' API Key</label><a href="'+v.url+'" target="_blank" rel="noreferrer noopener">获取密钥 ↗</a></div>'+
+ '<input type="password" id="key" maxlength="512" autocomplete="off" spellcheck="false" '+(testing?'disabled':'')+' placeholder="'+(slot.saved?'本机已保存，输入新密钥可替换':'请粘贴该平台的 API Key')+'">'+
+ '<div class="notice '+(choice==='deepseek'?'warn':'')+'">'+fee(choice)+'<br>保存不会发起请求。测试连接仅要求回复 OK。样例实测使用一份虚构证书，核对 6 个字段，不读取你的材料。</div>'+
+ '<div class="row"><button class="primary" id="enable" onclick="enableModel()" '+(testing?'disabled':'')+'>保存并启用</button><button id="probe" onclick="testModel()" '+(testing?'disabled':'')+'>'+(testing?'正在连接…':'测试连接')+'</button><button id="sample" onclick="sampleModel()">样例实测</button><button onclick="disableAI()">停用</button><button onclick="disableAI(true)">清空密钥</button></div>'+
+ '<p class="status" id="status" role="status"></p><div class="block" id="historySettings"></div><div class="block"><b>数据与隐私</b><p>密钥由本机系统账户保护，所有访问该工作台的本机浏览器共用。请仅在受信任的个人电脑上启用。启用后，新导入的图片及 PDF 在本机识别，并自动交由所选模型核对，旧材料不会自动发送。</p><p>每份材料最多自动请求一次，发送前 3 页中筛选出的 OCR 文字和可用的归档提示。会过滤已识别的人名、号码等，仍可能有遗漏。图片与文件名不发送。若失败，可在审核页「批量操作」中检查文字后重试。</p></div></div>'
+ $('body').insertAdjacentHTML('beforeend','<p style="margin:16px 0;text-align:center">拾光：师生证书管理系统 · 原作者 Yu Junzhan · <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">AGPL-3.0</a> · 不提供担保</p>')
+ loadHistory()
+}
+async function loadHistory(enabled){
+ const box=$('historySettings')
+ const state=await req('history',enabled===undefined?undefined:{enabled})
+ if(!box?.isConnected)return
+ box.innerHTML='<div class="row apart"><b>归档经验　'+(state.enabled?'已启用 · '+state.count+' 份归档':'已停用')+'</b><button id="historyToggle">'+(state.enabled?'停用':'启用')+'</button></div><p>参考同名赛事、同赛段和同一落款单位的归档记录。经验冲突时不套用。批量 AI 核对时，预览首行可删除类型和范围建议。停用后保留档案。</p>'
+ $('historyToggle').onclick=()=>loadHistory(!state.enabled)
+ if(enabled!==undefined)await refresh()
+}
+function selectVendor(id){if(testing||id===choice)return;choice=id;settings()}
+async function loadConfig(){
+ const cfg=await req('config')
+ active=cfg.active||''
+ for(const [p,slot] of Object.entries(slots)){
+   slot.saved=!!cfg.models[p]
+   slot.model=cfg.models[p]||vendors[p].models[0]
+ }
+ if(active)choice=active
+ $('modelState').textContent=active?vendors[active].name+' 已配置':'仅本机识别'
+ if(cfg.problem)toast(cfg.problem)
+}
+function currentConfig(){
+ const key=$('key').value.trim()
+ if(!key&&!slots[choice].saved||key&&!/^[!-~]{8,512}$/.test(key)){$('status').textContent='请先填写有效的 API Key。';$('key').focus();return null}
+ return {provider:choice,model:$('model').value,key}
+}
+async function enableModel(){
+ const cfg=currentConfig();if(!cfg)return
+ await req('config',cfg);await loadConfig()
+ if(view===4){settings();$('status').textContent='已在本机保存并启用 '+cfg.model+'，可跨浏览器使用。'}
+}
+async function disableAI(clear=false){
+ if(clear&&!confirm('清空本机两家服务商的密钥？之后需要重新填写。'))return
+ await req('config',clear?{clear:true}:{disable:true});await loadConfig()
+ if(view===4){settings();$('status').textContent=clear?'已清空本机配置。':'云端建议已停用，本机密钥已保留。'}
+}
+async function testModel(){
+ const cfg=currentConfig();if(!cfg||testing)return
+ if(!confirm('将用 '+vendors[choice].name+' 的 '+cfg.model+' 测试连接，仅发送“仅回复 OK。”\n'+fee(choice)+'\n继续测试？'))return
+ const out=$('status'),btn=$('probe')
+ testing=true;btn.disabled=$('model').disabled=$('key').disabled=$('enable').disabled=true
+ btn.textContent='正在连接…';out.textContent=''
+ try{await req('ai/test',{...cfg,approved:true});out.textContent='连接成功。'+(active===cfg.provider&&slots[active].model===cfg.model&&!cfg.key?'当前配置已启用。':'点击「保存并启用」后可在本机使用。')}
+ catch(e){out.textContent=e.message}
+ finally{testing=false;if(view===4){if(btn.isConnected){btn.textContent='测试连接';btn.disabled=$('model').disabled=$('key').disabled=$('enable').disabled=false}else settings()}}
+}
+async function sampleModel(){
+ const cfg=currentConfig();if(!cfg||testing)return
+ if(!confirm('将用 '+vendors[choice].name+' 的 '+cfg.model+' 核对一份内置虚构证书，不读取个人材料。\n'+fee(choice)+'\n继续实测？'))return
+ const out=$('status'),btn=$('sample')
+ testing=true
+ for(const id of ['sample','probe','enable','model','key'])$(id).disabled=true
+ btn.textContent='正在识别…';out.textContent='等待模型返回样例结果…'
+ try{
+  const {checks,values,expected}=await req('ai/sample',{...cfg,approved:true})
+  const labels={kind:'成果类型',title:'证书名称',issuer:'颁发单位',ym:'落款年月',tier:'成果范围',level:'成果等级'}
+  const keys=Object.keys(labels),ok=keys.filter(k=>checks[k]).length
+  out.innerHTML='<strong>样例实测 · '+esc(cfg.model)+' · '+ok+' / '+keys.length+' 项一致</strong><br>'+keys.map(k=>esc(labels[k])+'　'+esc(values[k]||'未识别')+(checks[k]?'　✓':'　需核对，预期为 '+esc(expected[k]))).join('<br>')
+ }catch(e){out.textContent=e.message}
+ finally{
+  testing=false
+  if(btn.isConnected){btn.textContent='样例实测';for(const id of ['sample','probe','enable','model','key'])$(id).disabled=false}
+  else if(view===4)settings()
+ }
+}
+let batchIds=[],batchAbort=false,batchRunning=false
+async function batchOpen(){
+
+ await loadConfig()
+ if(!active)return toast('请在菜单的模型设置中启用 API。')
+ const priority=x=>!!x.notes?.length&&!x.advice
+ const series=items.filter(x=>batchIds.includes(x.id)&&x.state==='review'&&!x.edited)
+  .sort((a,b)=>Number(priority(b))-Number(priority(a))||Number(!!a.advice)-Number(!!b.advice))
+ const recommended=series.filter(priority).length
+ if(!series.length)return toast('当前筛选中没有可核对的待审材料，人工草稿已跳过。')
+ const b=$('batch')
+ b.innerHTML='<div class="form"><div class="row apart"><h2>批量 AI 核对 · '+vendors[active].name+'</h2><button id="bc">关闭</button></div><p>'+fee(active)+' 仅发送下方勾选的文字，请先检查并删除残留的个人信息。人工暂存和已确认材料已跳过。</p><div class="row"><select aria-label="AI 核对范围" id="aiScope"><option value="priority">需复核且未经 AI 核对（'+recommended+'）</option><option value="new">全部未经 AI 核对（'+series.filter(x=>!x.advice).length+'）</option><option value="all">所有可核对材料（'+series.length+'）</option></select><label><input type="checkbox" id="chooseBatch"> 全选当前范围</label></div><div id="batchRows"></div><div class="foot row"><button id="bs" class="primary" disabled>确认发送所选文字</button><button id="stopBatch" disabled>停止后续请求</button><small id="batchState" role="status">正在生成本地预览…</small></div></div>'
+ b.style.maxWidth='850px';b.showModal()
+ const cfg={provider:active,model:slots[active].model}
+ const list=$('batchRows'),status=$('batchState'),go=$('bs'),stop=$('stopBatch'),close=$('bc')
+ close.onclick=()=>b.close()
+ b.oncancel=e=>{if(batchRunning){e.preventDefault();batchAbort=true}}
+ const choose=$('chooseBatch'),scopeSelect=$('aiScope')
+ scopeSelect.value=recommended?'priority':series.some(x=>!x.advice)?'new':'all'
+ choose.disabled=scopeSelect.disabled=true
+ const rows=()=>[...list.children].filter(el=>!el.hidden&&!el.dataset.done)
+ const size=()=>rows().filter(el=>el.querySelector('input').checked).length
+ list.onchange=()=>{choose.checked=!!size()&&size()===rows().length;choose.indeterminate=!!size()&&!choose.checked;go.disabled=choose.disabled||batchRunning||!size();go.textContent='确认发送给 '+vendors[cfg.provider].name+'（'+size()+' 份）'}
+ stop.onclick=()=>{batchAbort=true;status.textContent='当前请求结束后停止'}
+ const matchScope=el=>scopeSelect.value==='all'||(scopeSelect.value==='new'?el.dataset.group!=='old':el.dataset.group==='priority')
+ choose.onchange=()=>{for(const el of rows())el.querySelector('input').checked=choose.checked;list.onchange()}
+ scopeSelect.onchange=()=>{
+  for(const el of list.children){
+   el.hidden=!matchScope(el)
+   el.querySelector('input').checked=false
+  }
+  list.onchange()
+ }
+ for(const x of series){
+  if(!b.open||!list.isConnected)return
+  const item=await req('item/'+x.id)
+  if(!item.pages)continue
+  const block=document.createElement('div')
+  block.className='box'
+  block.innerHTML='<label style="margin-top:0"><input type="checkbox"> <b>'+esc([x.title||x.source,x.project,x.subproject].filter(Boolean).join(' · '))+'</b> '+(x.advice?'已核对':'')+'</label><textarea spellcheck="false" rows="4" maxlength="4500"></textarea><small></small>'
+  block.querySelector('textarea').value=draftText(item)
+  block.dataset.group=priority(x)?'priority':x.advice?'old':'new'
+  block.hidden=!matchScope(block)
+  block.dataset.item=x.id;list.append(block)
+ }
+ choose.disabled=scopeSelect.disabled=false
+ list.onchange()
+ status.textContent='预览已就绪，核实后可全选。'
+ go.onclick=async()=>{
+  const jobs=rows().filter(el=>el.querySelector('input').checked)
+  if(!jobs.length||batchRunning)return
+  batchAbort=false;batchRunning=true
+  let count=0
+  choose.disabled=scopeSelect.disabled=close.disabled=go.disabled=true;stop.disabled=false
+  list.querySelectorAll('input,textarea').forEach(el=>el.disabled=true)
+  try{
+   for(const el of jobs){
+    if(batchAbort)break
+    status.textContent='正在核对 '+(count+1)+' / '+jobs.length
+    const result=await req('ai',{...cfg,id:Number(el.dataset.item),approved:true,text:el.querySelector('textarea').value})
+    const applied=result.applied||result
+    el.querySelector('small').textContent='已回填　'+[applied.kind,applied.work,applied.tier,applied.ym,applied.title,applied.project,applied.subproject,applied.issuer,applied.level].filter(Boolean).join(' · ')
+    el.dataset.done='1';el.querySelector('input').checked=false
+    count++
+   }
+   status.textContent=(batchAbort?'已停止。':'')+'已返回 '+count+' 份结果，关闭后可逐项核对。'
+  }catch(e){status.textContent='已完成 '+count+' 份。'+e.message}
+  finally{
+   batchRunning=false;stop.disabled=true;choose.disabled=scopeSelect.disabled=close.disabled=false
+   for(const el of list.children)if(!el.dataset.done){
+    el.querySelector('input').checked=false
+    el.querySelectorAll('input,textarea').forEach(input=>input.disabled=false)
+   }
+   list.onchange()
+   await refresh()
+  }
+ }
+}
+
+function draftText(item){
+ const pages=[...item.chosen].sort((a,b)=>a-b).slice(0,3)
+ const seen=new Set(),lines=[]
+ const names=[item.teachers,item.students,item.organization].flatMap(x=>(x||'').split(/[、，,;；|｜]/)).map(x=>x.trim()).filter(Boolean)
+ for(const n of pages){
+  for(const [raw] of item.pages[n].lines){
+   let t=raw.trim().replace(/^[\s　]+|[\s　]+$/g,'')
+   if(!t||/(身份证|证件|编号|证书号|手机|电话|邮箱|住址|https?:\/\/|@|邮编|通讯地址|二维码)/i.test(t))continue
+   const label=t.match(/^(指导教师|指导老师|授课教师|参赛教师|辅导老师|辅导教师|指导教练|教师姓名|参赛选手|学生姓名|参赛学生|获奖学生|小组成员|参赛队员|队员姓名|作者|发明人|著作权人|课题负责人|课题主持人)\s*[:：]/)
+   if(label)t=label[1]+'：[已隐藏]'
+   else if(/(同学|老师)[：:]?$/.test(t))t=t.endsWith('同学')||/同学[：:]$/.test(t)?'参赛学生：[已隐藏]':'教师姓名：[已隐藏]'
+   else if(/(?:参赛|工作|推荐|所在|报送|申报|选送|主办|承办)单位|学校|姓名|教师[:：]|老师[:：]|选手[:：]|队员[:：]|中学[一-龥]{0,5}[:：]?$|小学[一-龥]{0,4}[:：]?$/.test(t))continue
+   else if(/单位\s*[:：]/.test(t)&&!/(颁发|颁证|发证|授予|颁奖|签发|出版)单位\s*[:：]/.test(t))continue
+   else if(/^[一-龥]{2,4}(?:[、,，|｜][一-龥]{2,4})+[:：]?$/.test(t)||/^[一-龥]{2,4}[:：]$/.test(t))continue
+   for(const name of names)t=t.replaceAll(name,'[已隐藏]')
+   t=t.replace(/[a-z0-9_-]{8,}/ig,'[已隐藏]')
+   if(t==='[已隐藏]'||seen.has(t))continue
+   seen.add(t);lines.push(t)
+  }
+ }
+ let foot=''
+ if(item.ym&&item.dateSource?.includes('期刊'))foot='\n期刊发表年月 '+item.ym
+ else if(item.ym&&item.dateSource?.includes('落款')&&pages.includes(Number(item.dateSource.match(/第(\d+)页/)?.[1])-1))foot='\n落款区域识别日期 '+item.ym
+ const prior=item.historyHint?'【本机归档参考，仅作候选，材料明示优先】'+item.historyHint+'\n':''
+ return prior+lines.join('\n').slice(0,4500-foot.length-prior.length)+foot
+}
+function people(x){let a=[];for(let [k,r] of [['teachers','教师'],['students','学生']])for(let p of (x[k]||'').split('、').filter(Boolean))a.push(r+' · '+p);if(x.organization)a.push('单位 · '+x.organization);return a.length?a:['尚未关联人员']}
+let graphObserver,graphKeys=[]
+function fileLabel(x){
+ const archived=x.files?.[0]?.split('/').pop()
+ return archived||x.source
+}
+
+function graph(all){
+ graphObserver?.disconnect()
+ const data=all.filter(x=>x.thumb&&(x.state=='archived'||scope&&['confirmed','review'].includes(x.state)))
+ const dim=x=>tab===0?[x.kind]:tab===1?people(x):[x.ym?x.ym.slice(0,4)+' 年':'年月待核']
+ const freq=new Map()
+ for(const x of data)for(const k of dim(x))freq.set(k,(freq.get(k)||0)+1)
+ graphKeys=[...freq.keys()].sort((a,b)=>tab===2?b.localeCompare(a):freq.get(b)-freq.get(a)||a.localeCompare(b,'zh'))
+ if(!graphKeys.includes(group))group=''
+ const primary=data.filter(x=>!group||dim(x).includes(group))
+ const second=x=>tab===2?(x.ym?x.ym.slice(5)+' 月':'月份待核'):tab===1?x.kind:(x.ym?x.ym.slice(0,4)+' 年':'年月待核')
+ const keys=[...new Set(primary.map(second))].sort()
+ if(!keys.includes(sub))sub=''
+ const rows=primary.filter(x=>!sub||second(x)===sub)
+ const opts=(list,selected,empty,counts)=>'<option value="">'+empty+'</option>'+list.map(k=>'<option value="'+esc(k)+'" '+(selected===k?'selected':'')+'>'+esc(k)+(counts?' · '+freq.get(k):'')+'</option>').join('')
+ const tabs=['按类型','按人员或单位','按年份'].map((t,i)=>'<button class="'+(tab===i?'on':'')+'" onclick="tab='+i+';group=sub=\'\';render()">'+t+'</button>').join('')
+ $('display').innerHTML='<div class="row apart"><div class="tabs">'+tabs+'</div><label style="margin:0"><input type="checkbox" '+(scope?'checked':'')+' onchange="scope=this.checked;render()"> 包含未归档材料</label></div>'+
+ '<div class="atlas"><div class="row apart atlasTools"><div class="row"><select aria-label="主分组" onchange="group=this.value;sub=\'\';render()">'+opts(graphKeys,group,['全部类型','全部人员和单位','全部年份'][tab],true)+'</select><select aria-label="二级筛选" onchange="sub=this.value;render()">'+opts(keys,sub,['全部年份','全部类型','全部月份'][tab],false)+'</select><small>共 '+rows.length+' 项</small></div>'+
+ '<div class="row camera"><button id="minus" aria-label="缩小">−</button><span id="ratio">100%</span><button id="plus" aria-label="放大">＋</button><button id="fit">适应画布</button></div></div>'+
+ (rows.length?'<div id="board"><div id="plane"><svg id="edges" width="100%" height="100%"></svg></div><div role="tooltip" id="fileTip" hidden></div></div>':'<div class="blank">暂无符合条件的成果，请调整筛选范围。</div>')+
+ '<div class="row apart atlasFoot"><small>'+['同类型成果相连','共享师生的成果相连，未关联人员单独展示','同一年份的成果相连，可筛选到月份'][tab]+'</small><small>悬停查看文件名　·　点击看原图　·　滚轮缩放　·　拖动画布</small></div></div>'
+ if(!rows.length)return
+ const clusters=new Map()
+ for(const x of rows){
+   const k=group||dim(x).sort((a,b)=>freq.get(b)-freq.get(a))[0]
+   if(!clusters.has(k))clusters.set(k,[])
+   clusters.get(k).push(x)
+ }
+ const sets=[...clusters].map(([label,arr])=>({label,arr:arr.sort((a,b)=>a.ym.localeCompare(b.ym)||a.title.localeCompare(b.title,'zh')||a.id-b.id),weight:Math.pow(arr.length,.8)+1})).sort((a,b)=>b.weight-a.weight)
+ const board=$('board'),plane=$('plane'),tip=$('fileTip'),edges=$('edges')
+ let scale=1,tx=0,ty=0,drag=null,points=[],links=[],bounds={}
+ const palette=['#138979','#5484cb','#cd8a32','#8c6ac1','#398ba4','#c56d88','#6f9340']
+ function layout(){
+   if(!board.isConnected)return
+   const W=board.clientWidth,H=board.clientHeight
+   if(!W||!H)return
+   clearTip()
+   plane.querySelectorAll('button,.island').forEach(n=>n.remove())
+   points=[];links=[]
+   const area=Math.max(W*H,rows.length*8500+sets.length*7500)
+   const w=Math.max(W,Math.sqrt(area*W/H)),h=Math.max(H,area/w)
+   bounds={w,h}
+   function divide(groups,x,y,width,height){
+     if(groups.length===1){drawGroup(groups[0],x,y,width,height);return}
+     let total=groups.reduce((s,g)=>s+g.weight,0),acc=0,idx=0
+     do{acc+=groups[idx++].weight}while(idx<groups.length-1&&Math.abs(acc+groups[idx].weight-total/2)<Math.abs(acc-total/2))
+     const split=acc/total, first=groups.slice(0,idx),second=groups.slice(idx)
+     if(width>height){divide(first,x,y,width*split,height);divide(second,x+width*split,y,width*(1-split),height)}
+     else{divide(first,x,y,width,height*split);divide(second,x,y+height*split,width,height*(1-split))}
+   }
+   function drawGroup(g,x,y,w,h){
+     const ink=palette[sets.indexOf(g)%palette.length],n=g.arr.length
+     const label=document.createElement('div')
+     label.className='island'
+     label.style.cssText='left:'+(x+w/2)+'px;top:'+(y+16)+'px;max-width:'+Math.max(w-6,25)+'px;--ink:'+ink
+     label.innerHTML='<i></i>'+esc(g.label)+'<span>'+n+'</span>'
+     plane.append(label)
+     const width=w-16,height=h-36
+     let cols=1,best=-1
+     for(let c=1;c<=n;c++){
+       const r=Math.ceil(n/c),score=Math.min(width/(c+(r>1&&c>1?.38:0)),height/r*1.19)
+       if(score>best){best=score;cols=c}
+     }
+     const nr=Math.ceil(n/cols),dy=height/nr,dx=width/(cols+(nr>1&&cols>1?.38:0))
+     let local=[]
+     g.arr.forEach((item,j)=>{
+       const row=Math.floor(j/cols),col=j%cols,len=Math.min(cols,n-row*cols)
+       const off=nr>1&&cols>1&&len===cols?(row%2?.19:-.19):0
+       const px=x+w/2+(col-(len-1)/2+off)*dx+Math.sin(j*19.1)*dx*.036
+       const py=y+29+(row+.5)*dy+Math.sin(j*13.8)*dy*.065
+       const width=Math.min(156,dx*.76),height=Math.min(122,dy*.72)
+       const b=document.createElement('button')
+       b.className='photo';b.setAttribute('aria-label',fileLabel(item))
+       b.style.cssText='left:'+px+'px;top:'+py+'px;width:'+width+'px;height:'+height+'px;--ink:'+ink
+       b.innerHTML='<img draggable="false" src="/img/'+esc(item.thumb)+'" alt="">'+(item.chosen?.length>1?'<em>'+item.chosen.length+' 页</em>':'')
+       const pt={b,item,x:px,y:py,ink}
+       points.push(pt);local.push(pt);plane.append(b)
+       b.onpointerenter=e=>{if(!drag&&e.pointerType!=='touch')showTip(pt)}
+       b.onpointerleave=clearTip;b.onfocus=()=>showTip(pt);b.onblur=clearTip
+       b.onclick=()=>{clearTip();openItem(item.id)}
+     })
+     if(tab===1&&g.label==='尚未关联人员')return
+     for(let i=1;i<local.length;i++){
+       const p=local[i],near=local.slice(0,i).map(q=>({q,d:Math.hypot((q.x-p.x)/dx,(q.y-p.y)/dy)})).sort((a,b)=>a.d-b.d)
+       links.push([p,near[0].q])
+       if(near[1]?.d<1.29&&i%3!==0)links.push([p,near[1].q])
+     }
+   }
+   divide(sets,8,5,w-16,h-12)
+   if(tab===1&&!group){
+     const seen=new Map()
+     for(const pt of points)for(const who of people(pt.item)){
+       if(who==='尚未关联人员')continue
+       const prev=seen.get(who)
+       if(prev&&prev.ink!==pt.ink)links.push([prev,pt])
+       seen.set(who,pt)
+     }
+   }
+   edges.innerHTML=links.map(([a,b])=>'<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+a.ink+'"/>').join('')
+   fit()
+ }
+ function clearTip(){
+   tip.hidden=true;plane.classList.remove('inspect')
+   plane.querySelectorAll('.near,.hot,.lit').forEach(n=>n.classList.remove('near','hot','lit'))
+ }
+
+ function showTip(pt){
+   clearTip()
+   const {b,item}=pt
+   plane.classList.add('inspect');b.classList.add('hot')
+   links.forEach(([a,c],i)=>{if(a===pt||c===pt){edges.children[i].classList.add('lit');(a===pt?c:a).b.classList.add('near')}})
+   tip.textContent=fileLabel(item)
+   if(item.files?.length>1){const count=document.createElement('small');count.textContent='另有 '+(item.files.length-1)+' 页，点击查看全部';tip.append(count)}
+   tip.hidden=false
+   const box=board.getBoundingClientRect(),r=b.getBoundingClientRect()
+   let left=(r.left+r.right)/2-box.left-tip.offsetWidth/2,top=r.top-box.top-tip.offsetHeight-13
+   if(top<5)top=r.bottom-box.top+12
+   tip.style.left=Math.max(5,Math.min(left,box.width-tip.offsetWidth-5))+'px'
+   tip.style.top=Math.max(5,Math.min(top,box.height-tip.offsetHeight-5))+'px'
+ }
+ function paint(){
+   clearTip()
+   tx=Math.min(board.clientWidth*.8,Math.max(tx,board.clientWidth*.2-bounds.w*scale))
+   ty=Math.min(board.clientHeight*.8,Math.max(ty,board.clientHeight*.2-bounds.h*scale))
+   plane.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')'
+   $('ratio').textContent=Math.round(100*scale)+'%'
+ }
+ function fit(){scale=Math.min(board.clientWidth/bounds.w,board.clientHeight/bounds.h);tx=(board.clientWidth-bounds.w*scale)/2;ty=(board.clientHeight-bounds.h*scale)/2;paint()}
+ function zoom(f,x=board.clientWidth/2,y=board.clientHeight/2){
+   const next=Math.max(Math.min(.4,board.clientWidth/bounds.w),Math.min(4,scale*f))
+   tx=x-(x-tx)*next/scale;ty=y-(y-ty)*next/scale;scale=next;paint()
+ }
+ $('plus').onclick=()=>zoom(1.25);$('minus').onclick=()=>zoom(.8);$('fit').onclick=fit
+ board.onwheel=e=>{e.preventDefault();const r=board.getBoundingClientRect();zoom(e.deltaY<0?1.14:1/1.14,e.clientX-r.left,e.clientY-r.top)}
+ board.onpointerdown=e=>{if(e.button!==0||e.target.closest('button'))return;drag={x:e.clientX-tx,y:e.clientY-ty};board.setPointerCapture(e.pointerId);board.classList.add('panning');clearTip()}
+ board.onpointermove=e=>{if(drag){tx=e.clientX-drag.x;ty=e.clientY-drag.y;paint()}}
+ board.onpointerup=board.onpointercancel=board.onlostpointercapture=()=>{drag=null;board.classList.remove('panning')}
+ graphObserver=new ResizeObserver(layout);graphObserver.observe(board)
+}
+const pageHead=document.querySelector('.pageHead')
+function measureHeader(){
+ document.documentElement.style.setProperty('--headHeight',pageHead.offsetHeight+'px')
+}
+new ResizeObserver(measureHeader).observe(pageHead)
+measureHeader()
+async function start(){
+ const key=location.hash.slice(1)
+ if(key==='graph')mode=2
+ if(key==='table')mode=1
+ await loadConfig()
+ const v=({import:0,recognize:6,review:1,tiles:2,table:2,graph:2,export:3,settings:4,trash:5})[key]
+ nav(Number.isInteger(v)?v:0)
+ await refresh()
+}
+window.addEventListener('focus',async()=>{
+ if($('dlg').open||testing||view===4&&$('key')?.value)return
+ await loadConfig()
+ if(view===4)settings()
+ if(view===0&&!busy)render()
+})
+start()
+</script></html>
+
+
+
+
